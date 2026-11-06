@@ -1,0 +1,29 @@
+{
+  "name": "ai-workspace-manager",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Local-first Windows desktop app for managing multiple AI workspaces.",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r --workspace-concurrency=1 build",
+    "typecheck": "pnpm --filter @awm/shared-types build && pnpm -r typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "progress": "node scripts/update-progress.mjs",
+    "verify:extension-id": "node scripts/extension-id.mjs --check",
+    "rust:check": "cargo check --manifest-path apps/native-host/Cargo.toml",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build && pnpm verify:extension-id"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.14.0",
+    "prettier": "^3.9.10",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.1"
+  },
+  "type": "module"
+}

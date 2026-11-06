@@ -1,0 +1,611 @@
+# Product Backlog
+
+Source of truth for stories. Sprint grouping and ordering are in `SPRINTS.md` and `ROADMAP.md`; requirement mapping is in `TRACEABILITY.md`.
+
+**Statuses:** Backlog · Ready · In Progress · In Review · Done · Blocked.
+**Estimates:** Fibonacci (1, 2, 3, 5, 8, 13). 13-point stories must be split.
+**Rule:** never mark a story Done until every acceptance criterion is verified. A UI that looks right with missing functionality is not Done.
+
+New or changed in v1.1 are tagged **NEW** or **CHANGED**.
+
+## Definition of Ready
+
+Objective clear · dependencies identified · acceptance criteria exist · technical assumptions documented · testable.
+
+## Definition of Done
+
+Implementation finished · TypeScript strict passes · Rust compiles and clippy clean where relevant · unit tests pass · integration tests pass where relevant · UI states handled (loading, empty, error) · errors handled · no secrets exposed · docs updated · traceability updated · no unrelated regressions.
+
+## Summary
+
+| Sprint | Stories | Points |
+|---|---|---|
+| 0 Foundation | 0001, 0002, 0003, 0004, 0005, 0010 | 30 |
+| 1 Database | 0101–0107 | 34 |
+| 1.5 Spike 0 | 0151 | 8 |
+| 2 Chrome | 0201–0206 | 31 |
+| 3 Workspaces and projects | 0301–0306, 0306b | 33 |
+| 4A Planning core | 0401, 0402, 0403, 0403b, 0403c, 0404, 0407 | 35 |
+| 4B Kanban and data safety | 0405, 0406, 0901–0904 | 34 |
+| 5 Sessions | 0501–0507 | 39 |
+| 6 Git | 0601–0607 | 32 |
+| 7A Manual quota and background | 0709, 0710, 0711, 0801–0803 | 28 |
+| 7B Extension foundation | 0701, 0703, 0703b, 0704a, 0704b, 0708 | 32 |
+| 7C Provider detection | 0702, 0705, 0706, 0707, 0110 | 31 |
+| 8 Desktop experience | 0804–0808, 0507b | 32 |
+| 9 Release | 0210, 0905–0909 | 28 |
+| **Total** | | **427** |
+
+---
+
+# SPRINT 0 — Foundation
+
+### US-0001 Initialize monorepo
+`P0 · 5 pts · Deps: none · Status: In Review`
+**Story:** As a developer, I want a structured monorepo so desktop, extension and native host build independently.
+- [x] pnpm workspace configured
+- [x] Desktop, extension, native-host and shared-types packages created
+- [x] Root scripts configured (`build`, `typecheck`, `lint`, `format`, `check`, `rust:check`, `progress`)
+- [x] TypeScript strict, ESLint, Prettier configured
+- [x] Builds are environment-independent (verified from a clean copy with `--frozen-lockfile` on Linux)
+- [x] **NEW** Extension manifest `key` generated and pinned (ID `bffbefajnnmbfldnpgdndhaalggahalh`, DEC-016)
+
+**Tests:** `pnpm check` passes (format, lint, typecheck, build, extension ID).
+**Open before Done:** the Rust stub in `apps/native-host` has not been compiled (no Rust toolchain in the authoring sandbox), and the build has not been run on Windows. Run `pnpm check` and `pnpm rust:check` on Windows.
+
+### US-0002 Configure Tauri
+`P0 · 5 pts · Deps: 0001 · Status: Backlog`
+**Story:** As a developer, I want a running Tauri 2 shell so features have a runtime to land in.
+- [ ] Tauri 2 starts, React renders, Rust compiles
+- [ ] Dev and production commands work; Windows build works
+- [ ] App metadata and window sizing configured
+- [ ] Capabilities start minimal (deny by default)
+
+**Tests:** smoke launch; Rust build in CI.
+
+### US-0003 Build application shell
+`P0 · 5 pts · Deps: 0002 · Status: Backlog`
+**Story:** As a user, I want navigation and layout so I can move around the app.
+- [ ] Sidebar with collapsible state, navigation, header, content layout
+- [ ] Dark theme; initial light support
+- [ ] Loading and error states
+
+**Tests:** component tests for navigation; E2E route smoke.
+
+### US-0004 Build reusable UI components
+`P1 · 8 pts · Deps: 0003 · Status: Backlog`
+**Story:** As a developer, I want a small component set so screens stay consistent.
+- [ ] Button, Input, Select, Dialog, Dropdown, Tooltip, Badge, Tabs, Table, Toast, Empty state, Skeleton
+- [ ] Visible keyboard focus; contrast checked in both themes; reduced-motion respected
+
+**Tests:** Vitest browser-mode component tests; axe check.
+
+### US-0005 Testing infrastructure
+`P0 · 5 pts · Deps: 0001 · Status: Backlog`
+**Story:** As a developer, I want tests and CI so regressions are caught.
+- [ ] Vitest, browser mode, Playwright, Rust test commands configured
+- [ ] CI workflow with lint, type-check, tests, coverage report
+
+**Tests:** CI green on a sample test of each kind.
+
+### US-0010 Decide i18n scope — NEW
+`P0 · 2 pts · Deps: none · Status: Ready`
+**Story:** As the product owner, I want a clear localization decision so Settings does not promise what does not exist.
+- [ ] DEC-013 recorded: English only for MVP, or framework and locales chosen
+- [ ] PRD FR-054 and Settings story updated accordingly
+
+**Tests:** n/a (decision record).
+
+**Sprint 0 exit:** the app launches on Windows and the structure is ready for features.
+
+---
+
+# SPRINT 1 — Database and core domain
+
+### US-0101 SQLite initialization
+`P0 · 5 pts · Deps: 0002 · Status: Backlog`
+**Story:** As a user, I want my data stored reliably on disk.
+- [ ] Database location configured in the app data directory
+- [ ] Per-connection pragmas (foreign keys, busy timeout, synchronous) and WAL
+- [ ] Safe connection management; clear errors
+
+**Tests:** connection init test asserts pragmas.
+
+### US-0102 Migration system
+`P0 · 5 pts · Deps: 0101 · Status: Backlog`
+- [ ] Versioned SQL migrations with history and schema version
+- [ ] Transactional execution; failed migration rolls back and surfaces a recovery message
+- [ ] Pre-migration backup hook (used once 0901 lands)
+
+**Tests:** empty-to-latest, populated fixture upgrade, failure injection.
+
+### US-0103 Create core entities
+`P0 · 8 pts · Deps: 0102 · Status: Backlog`
+- [ ] Migrations 0001 to 0004 from `DATABASE.md` implemented
+- [ ] Providers seeded (Claude, ChatGPT, DeepSeek, Grok, Gemini, Perplexity, Custom)
+
+**Tests:** migration applies; round-trip persistence for each entity.
+
+### US-0104 Repository and service architecture
+`P0 · 5 pts · Deps: 0103 · Status: Backlog`
+- [ ] Repository, domain service, command layers
+- [ ] Shared Zod validation; consistent typed errors
+
+**Tests:** repository integration tests; error mapping tests.
+
+### US-0105 Seed and development fixtures
+`P1 · 3 pts · Deps: 0103 · Status: Backlog`
+- [ ] Dev sample data: six workspaces, projects, tasks, sessions
+- [ ] Test cleanup helpers
+
+**Tests:** seeded database passes all constraints.
+
+### US-0106 Schema hardening tests — NEW
+`P0 · 5 pts · Deps: 0103 · Status: Backlog`
+**Story:** As a developer, I want invariants proven in the database so UI bugs cannot corrupt data.
+- [ ] Second running session in a workspace is rejected
+- [ ] Second active sprint in a project is rejected
+- [ ] Task cannot reference another project's sprint
+- [ ] Session cannot reference another workspace's project or another project's task
+- [ ] Active project must belong to its workspace
+- [ ] Session start requires active project; project switch and archive blocked while running
+- [ ] Enum CHECKs and timestamp formats reject bad values
+
+**Tests:** one negative test per invariant.
+
+### US-0107 Structured logging — NEW
+`P0 · 3 pts · Deps: 0002 · Status: Backlog`
+- [ ] Rotating log files; log levels; no secrets or conversation text logged
+- [ ] Log directory location documented
+
+**Tests:** rotation test; redaction test.
+
+**Sprint 1 exit:** all entities persist and load, and every stated invariant is enforced by the database.
+
+---
+
+# SPRINT 1.5 — Spike 0 (see `SPIKE-0.md`)
+
+### US-0151 Native Messaging and extension spike — NEW
+`P0 · 8 pts · Deps: 0002, 0101 · Status: Backlog`
+**Story:** As a developer, I want the riskiest integration validated early so the roadmap is based on facts.
+- [ ] S1 to S8 from `SPIKE-0.md` executed within five working days
+- [ ] ADRs written (distribution, per-user registration, IPC, offline queue, pairing, protocol versioning, provider accept/reject)
+- [ ] Exit gate decision recorded and PRD scope updated if required
+- [ ] Prototype code explicitly not merged as production code
+
+**Tests:** scripted soak test for reconnect and queue flush; clean-VM install test.
+
+---
+
+# SPRINT 2 — Chrome profile management
+
+### US-0201 Detect Chrome installation
+`P0 · 3 pts · Deps: 0002 · Status: Backlog`
+- [ ] Check common install paths and registry; detect executable
+- [ ] Missing Chrome handled; custom executable path supported
+
+**Tests:** fake filesystem fixtures.
+
+### US-0202 Discover user data directory
+`P0 · 5 pts · Deps: 0201 · Status: Backlog`
+- [ ] Default and custom directory; locate `Local State`
+- [ ] Malformed metadata and inaccessible directories handled
+
+**Tests:** fixture and error-path tests.
+
+### US-0203 Parse Chrome profiles
+`P0 · 8 pts · Deps: 0202 · Status: Backlog`
+- [ ] Profile directory names, display names, avatar metadata where present
+- [ ] `Default`, numbered profiles, deleted profiles detected; no duplicates
+- [ ] Output validated against the strict profile-name pattern
+
+**Tests:** fixture-based parser tests including identical display names.
+
+### US-0204 Profile registration UI
+`P0 · 5 pts · Deps: 0203, 0103 · Status: Backlog`
+- [ ] Discovered profiles listed; assign provider; edit workspace name; confirm association
+- [ ] Provider assignment editable
+
+**Tests:** component and integration tests.
+
+### US-0205 Launch profile
+`P0 · 5 pts · Deps: 0201, 0203 · Status: Backlog`
+- [ ] Launch via argument vector with `--profile-directory`; existing user data directory preserved
+- [ ] Already-running Chrome and invalid profile handled; useful errors
+
+**Tests:** launcher unit tests with fake process runner; manual login-preservation check.
+
+### US-0206 Profiles page
+`P0 · 5 pts · Deps: 0204, 0205 · Status: Backlog`
+- [ ] Table per FR-004, search, provider filters, status indicators, Open Chrome, Refresh
+
+**Tests:** component and E2E tests.
+
+**Sprint 2 exit:** profiles are discovered, assigned and launched without losing login sessions.
+
+---
+
+# SPRINT 3 — Workspaces and projects
+
+### US-0301 Workspace management
+`P0 · 5 pts · Deps: 0204 · Status: Backlog`
+- [ ] List, detail, edit, provider assignment, enable/disable, deletion safeguards
+
+**Tests:** service and component tests.
+
+### US-0302 Project CRUD
+`P0 · 8 pts · Deps: 0301 · Status: Backlog`
+- [ ] Create, edit, archive, restore, soft delete with confirmation, search, validation
+
+**Tests:** integration tests; archive-blocked-while-running test lands with Sprint 5.
+
+### US-0303 Multiple projects per workspace
+`P0 · 5 pts · Deps: 0302 · Status: Backlog`
+- [ ] Workspace project list, independent data, filtering, history
+
+**Tests:** isolation tests across two workspaces.
+
+### US-0304 Active project selection
+`P0 · 5 pts · Deps: 0303, 0106 · Status: Backlog`
+- [ ] Select active project; one per workspace enforced; persisted; restored on restart; safe switch
+
+**Tests:** persistence and restart test.
+
+### US-0305 Project overview
+`P0 · 5 pts · Deps: 0304 · Status: Backlog`
+- [ ] Status, phase, current sprint (derived), task statistics, next action, repository placeholder
+
+**Tests:** component tests with empty and populated data.
+
+### US-0306 Project notes
+`P1 · 3 pts · Deps: 0302 · Status: Backlog`
+- [ ] Create and edit notes by kind; Markdown rendered through a sanitizer; last-updated shown
+
+**Tests:** XSS sanitizer tests.
+
+### US-0306b Copy handoff context — NEW
+`P1 · 2 pts · Deps: 0305, 0306 · Status: Backlog`
+- [ ] Button copies templated text: project, phase, sprint, last session next action, open tasks, recent commits when linked
+- [ ] No AI, no network
+
+**Tests:** template snapshot tests.
+
+**Sprint 3 exit:** each workspace manages several independent projects.
+
+---
+
+# SPRINT 4A — Planning core
+
+### US-0401 Sprint CRUD
+`P0 · 8 pts · Deps: 0302 · Status: Backlog`
+- [ ] Create, edit, dates, goal, start, complete, cancel, history
+
+### US-0402 Sprint constraints
+`P0 · 5 pts · Deps: 0401 · Status: Backlog`
+- [ ] One active sprint per project; invalid date ranges blocked
+- [ ] Unfinished tasks preserved on completion; cancel returns tasks to backlog
+- [ ] Empty sprints handled; sprint associations validated
+
+**Tests:** domain tests for each rule.
+
+### US-0403 Task CRUD
+`P0 · 8 pts · Deps: 0302 · Status: Backlog`
+- [ ] Create, edit, soft delete, duplicate; priority, type, sprint, due date; search
+- [ ] `sort_key` assignment with rebalance when keys grow long
+
+**Tests:** database integration tests; ordering tests.
+
+### US-0403b Sprint overview and retrospective — NEW
+`P0 · 3 pts · Deps: 0401, 0402 · Status: Backlog`
+- [ ] Overview: goal, dates, totals, completed, remaining, blocked, completion % without divide-by-zero
+- [ ] Retrospective form at completion (went well, went wrong, improve, carry-over)
+
+### US-0403c Task labels — NEW
+`P1 · 3 pts · Deps: 0403 · Status: Backlog`
+- [ ] Create labels per project; add and remove on tasks; filter by label
+
+### US-0404 List view
+`P0 · 5 pts · Deps: 0403 · Status: Backlog`
+- [ ] Layout; group by status or priority; sort; filter; inline status changes; keyboard navigation; default view persisted
+
+**Tests:** component and keyboard E2E.
+
+### US-0407 Development phase
+`P0 · 3 pts · Deps: 0302 · Status: Backlog`
+- [ ] Configure and display project phase; separate from task status
+
+**Sprint 4A exit:** a developer can manage a full backlog and sprint in the List view.
+
+---
+
+# SPRINT 4B — Kanban and data safety
+
+### US-0405 Kanban view
+`P0 · 8 pts · Deps: 0404 · Status: Backlog`
+- [ ] Four columns; drag and drop; status update; reorder and preserve order
+- [ ] Priority, type, sprint shown; drag cancellation handled
+- [ ] Same data as List
+
+**Tests:** drag E2E; order persistence.
+
+### US-0406 Task detail dialog
+`P0 · 5 pts · Deps: 0403 · Status: Backlog`
+- [ ] Full information and edit; status, priority, sprint, due date, description, conversation URL; validation
+
+### US-0901 Automatic backup — moved earlier
+`P0 · 5 pts · Deps: 0103, 0107 · Status: Backlog`
+- [ ] Daily schedule; configurable folder; Online Backup API; integrity check on copy
+- [ ] History; retention pruning (default 30); failure notification hook
+
+**Tests:** corrupt, disk-full and missing-folder cases.
+
+### US-0902 Manual backup
+`P0 · 3 pts · Deps: 0901 · Status: Backlog`
+- [ ] Create, choose destination, progress, completion, failure handling
+
+### US-0903 Restore
+`P0 · 8 pts · Deps: 0902 · Status: Backlog`
+- [ ] Select and validate backup; safety backup; confirm; swap safely; reopen connections
+- [ ] Newer-schema backups refused; timers and sessions reconstructed after restore
+
+**Tests:** restore round-trip; version mismatch; interruption.
+
+### US-0904 Import/export
+`P0 · 5 pts · Deps: 0902 · Status: Backlog`
+- [ ] Full export and import with validation and clear errors
+- [ ] Imported settings marked untrusted; path-bearing values re-confirmed
+
+**Tests:** malicious-path import test.
+
+**Sprint 4B exit:** both task views work and data can be backed up and restored.
+
+---
+
+# SPRINT 5 — Work sessions
+
+### US-0501 Start work session
+`P0 · 5 pts · Deps: 0304 · Status: Backlog`
+- [ ] Manual start tied to workspace, active project, optional task; start timestamp persisted
+- [ ] Second session in same workspace prevented with a clear message
+
+### US-0502 Simultaneous sessions
+`P0 · 5 pts · Deps: 0501 · Status: Backlog`
+- [ ] Several workspaces run at once; one per workspace by unique index
+- [ ] Independent stop; timers restored correctly
+
+### US-0503 Accurate timer engine
+`P0 · 8 pts · Deps: 0502 · Status: Backlog`
+- [ ] Timestamp-based duration; no dependence on UI intervals
+- [ ] Heartbeat; sleep/resume; restart and crash recovery; clock anomaly flag
+- [ ] Time-zone-safe persistence
+
+**Tests:** fake clock; resume simulation; crash simulation.
+
+### US-0503b Recovery prompt — NEW
+`P0 · 3 pts · Deps: 0503 · Status: Backlog`
+- [ ] On launch after unclean exit, prompt: keep time until now, or end at last heartbeat
+- [ ] Choice stored as `end_reason`
+
+### US-0504 Stop session
+`P0 · 5 pts · Deps: 0501 · Status: Backlog`
+- [ ] Stop; end timestamp; duration; optional summary, files, problems, next action, related tasks (many)
+- [ ] Optional task status update
+
+### US-0505 Session history
+`P0 · 5 pts · Deps: 0504 · Status: Backlog`
+- [ ] List; filters by date, workspace, project; details; summary
+
+### US-0506 Active sessions dashboard block
+`P0 · 3 pts · Deps: 0501 · Status: Backlog`
+- [ ] Running sessions, independent timers, stop, project and workspace links
+
+### US-0507 Time statistics
+`P1 · 5 pts · Deps: 0505 · Status: Backlog`
+- [ ] Daily, weekly, per project, per workspace; configurable week start
+- [ ] Midnight split and DST correct; overlap handled per workspace
+
+**Tests:** DST fixtures.
+
+**Sprint 5 exit:** sessions survive app closure and Windows restarts; multiple workspaces run simultaneously.
+
+---
+
+# SPRINT 6 — Git integration
+
+### US-0601 Detect Git
+`P0 · 3 pts · Deps: none · Status: Backlog`
+- [ ] Detect executable, custom path, missing Git handled, executable validated
+
+### US-0602 Link repository
+`P0 · 5 pts · Deps: 0601, 0302 · Status: Backlog`
+- [ ] Folder selection; validate; canonical path; associate with project; unlink
+
+### US-0603 Repository information
+`P0 · 5 pts · Deps: 0602 · Status: Backlog`
+- [ ] Branch, commit, latest message and date, default branch where available
+
+### US-0604 Working tree status
+`P0 · 8 pts · Deps: 0603 · Status: Backlog`
+- [ ] Modified, added, deleted, untracked, staged; ahead/behind (labelled as of last fetch)
+- [ ] Detached HEAD; no commits; unusual filenames; worktrees
+
+**Tests:** porcelain v2 fixtures.
+
+### US-0605 Git UI
+`P0 · 5 pts · Deps: 0604 · Status: Backlog`
+- [ ] Overview, badges, change summary, latest commit, refresh action, optional periodic refresh while visible, error states
+
+### US-0606 Open editor
+`P0 · 3 pts · Deps: 0602 · Status: Backlog`
+- [ ] VS Code and custom executable chosen by the user; argument vectors only; missing executable handled
+
+### US-0607 Git hardening — NEW
+`P0 · 3 pts · Deps: 0601 · Status: Backlog`
+- [ ] `GIT_OPTIONAL_LOCKS=0`, `-c core.fsmonitor=false`, minimal environment, timeout and output cap
+- [ ] Before/after comparison test proves the repository, including the index, is unchanged
+- [ ] Hostile local config and hooks fixture does not execute
+
+**Sprint 6 exit:** project pages show accurate local Git status without changing repositories.
+
+---
+
+# SPRINT 7A — Manual quota and background runtime
+
+### US-0710 Manual quota controls
+`P0 · 3 pts · Deps: 0103 · Status: Backlog`
+- [ ] Mark exhausted or available; set expected reset; edit event; view history; disable detection
+- [ ] Materialized state updated with the event in one transaction
+
+### US-0709 Reset countdown
+`P0 · 5 pts · Deps: 0710 · Status: Backlog`
+- [ ] Explicit, configured-rule and manual resets each labelled with origin; unknown shows no countdown
+- [ ] Countdown restored after restart; reminder scheduling (5 and 15 minutes, reached)
+- [ ] User-configurable reset rules per provider; nothing seeded
+
+### US-0711 Quota UI
+`P0 · 5 pts · Deps: 0709 · Status: Backlog`
+- [ ] Dashboard and profile status; countdown; confidence and origin indicator; last detection; monitoring health
+
+### US-0801 System tray
+`P0 · 5 pts · Deps: 0002 · Status: Backlog`
+- [ ] Tray icon and menu; open dashboard; Quick Capture entry; active session info; exit; close-to-tray
+
+### US-0802 Background runtime
+`P0 · 5 pts · Deps: 0801, 0503 · Status: Backlog`
+- [ ] Timers, reminders and backups continue while minimized; single instance; explicit exit only
+
+### US-0803 Windows notifications
+`P0 · 5 pts · Deps: 0802, 0709 · Status: Backlog`
+- [ ] Quota exhausted, reset, reminder, backup failure; settings; late and stale reminder behaviour after sleep
+- [ ] Verified in an installed build
+
+**Sprint 7A exit:** manual quota tracking is complete and useful with no extension.
+
+---
+
+# SPRINT 7B — Extension foundation (gated by Spike 0)
+
+### US-0701 Extension foundation
+`P0 · 5 pts · Deps: 0151 · Status: Backlog`
+- [ ] Manifest V3 with pinned key; service worker; content-script architecture; provider registry; build; dev install docs
+- [ ] Bundle the service worker and content scripts into single files (the current `tsc` output keeps bare imports that Chrome cannot load)
+
+### US-0703 Native messaging host
+`P0 · 8 pts · Deps: 0151 · Status: Backlog`
+- [ ] Rust host; Chrome protocol; versioned schema; strict validation; error handling
+- [ ] Per-user registration manifest; `allowed_origins` limited to the pinned ID; installer registration and uninstall cleanup
+
+### US-0703b Host-to-desktop IPC and offline queue — NEW
+`P0 · 8 pts · Deps: 0703 · Status: Backlog`
+- [ ] Named pipe with current-user ACL; per-install secret handshake; six concurrent hosts
+- [ ] Extension queue (200, idempotency keys, original timestamps) flushes in order
+- [ ] Unauthenticated clients rejected
+
+**Tests:** protocol integration; flood and malformed message tests.
+
+### US-0704a Pairing — CHANGED (split from 0704)
+`P0 · 3 pts · Deps: 0703b · Status: Backlog`
+- [ ] Extension shows short code; desktop confirms and binds `install_id` to a workspace; expiry and attempt limits
+
+### US-0704b Reconnection and status — CHANGED
+`P0 · 3 pts · Deps: 0704a · Status: Backlog`
+- [ ] Disconnect detection; backoff reconnect; registration status; re-pairing after reinstall
+
+### US-0708 Quota event processing
+`P0 · 5 pts · Deps: 0703b, 0710 · Status: Backlog`
+- [ ] Receive, validate provider mapping, persist, deduplicate, update state, record source
+
+---
+
+# SPRINT 7C — Provider detection
+
+Each provider ships only if Spike 0 and fixtures show acceptable false-positive behaviour; otherwise it is documented as unsupported.
+
+### US-0702 Detection engine
+`P0 · 8 pts · Deps: 0701 · Status: Backlog`
+- [ ] Provider-specific interfaces; scoped selectors; debounced MutationObserver; confidence scoring; duplicate prevention; fixture tests
+
+### US-0705 Claude detection
+`P0 · 5 pts · Deps: 0702, 0708 · Status: Backlog`
+- [ ] Page identification; limit indicators; explicit reset if shown; confidence; fixtures including near-miss pages; manual fallback
+
+### US-0706 ChatGPT detection
+`P1 · 5 pts · Deps: 0702, 0708 · Status: Backlog`
+- [ ] Same acceptance as 0705 for ChatGPT
+
+### US-0707 DeepSeek and Grok detection
+`P1 · 8 pts · Deps: 0702, 0708 · Status: Backlog`
+- [ ] Adapters, tests, unsupported-state handling, detection documentation
+
+### US-0110 Diagnostics page — NEW
+`P0 · 5 pts · Deps: 0703b · Status: Backlog`
+- [ ] Chrome path, native host registration, extension connection per workspace, last event, schema version, backup status, versions
+- [ ] Export diagnostics bundle (logs, versions; no conversation text)
+
+**Sprint 7C exit:** at least one provider works end to end, or manual-only is declared. Never claim universal detection.
+
+---
+
+# SPRINT 8 — Desktop experience
+
+### US-0804 Command palette
+`P0 · 8 pts · Deps: 0003 · Status: Backlog`
+- [ ] `Ctrl + K`; search; keyboard selection; Escape; context-aware actions; no-result state
+- [ ] **CHANGED** Navigation shortcuts (`Ctrl + 1` to `5`, `Ctrl + N`, `Ctrl + Shift + N`, `Ctrl + ,`)
+
+### US-0805 Global shortcuts
+`P1 · 5 pts · Deps: 0801 · Status: Backlog`
+- [ ] Quick Capture default `Ctrl + Alt + Space`; no default global session shortcut
+- [ ] Configuration, collision detection, registration failure feedback
+
+### US-0806 Quick Capture window
+`P0 · 8 pts · Deps: 0805, 0304 · Status: Backlog`
+- [ ] Small independent window; title, workspace, project, priority, due date; quick note mode; last-used defaults
+- [ ] Validation; input preserved on failure; closes on success; saves without opening dashboard
+- [ ] Lazy versus pre-warmed decision measured (DEC-009)
+
+### US-0807 Dashboard completion
+`P0 · 5 pts · Deps: 0711, 0506 · Status: Backlog`
+- [ ] Workspace cards, statistics, active sessions, project overview, quota countdowns, quick actions, upcoming resets
+
+### US-0808 Theme and preferences
+`P1 · 3 pts · Deps: 0004 · Status: Backlog`
+- [ ] Dark and light; persisted; consistent styling
+
+### US-0507b Activity feed — NEW
+`P1 · 3 pts · Deps: 0505 · Status: Backlog`
+- [ ] Events from FR-066 shown with filters; retention job
+
+**Sprint 8 exit:** it feels like a desktop tool, not a web page in a window.
+
+---
+
+# SPRINT 9 — Release
+
+### US-0210 First-run wizard and setup health check — NEW
+`P1 · 5 pts · Deps: 0206, 0110 · Status: Backlog`
+- [ ] Detect Chrome, assign workspaces, optional extension step, health check summary, skippable
+
+### US-0905 Windows startup
+`P1 · 3 pts · Deps: 0802 · Status: Backlog`
+- [ ] Optional startup launch; start minimized; no duplicate processes
+
+### US-0906 Performance testing
+`P0 · 5 pts · Deps: 0807 · Status: Backlog`
+- [ ] Startup, idle memory (process tree sum), idle CPU, dashboard responsiveness, 10,000-task list, background monitoring
+
+### US-0907 Security review
+`P0 · 5 pts · Deps: all features · Status: Backlog`
+- [ ] Walk `SECURITY.md` checklist: capabilities, extension permissions, native messaging, paths, Git safety, no secret storage, backup privacy
+
+### US-0908 Release packaging
+`P0 · 5 pts · Deps: 0703, 0907 · Status: Backlog`
+- [ ] Installer, icon, native host registration, extension instructions, uninstall cleanup, database preserved, upgrade and fresh-install tests
+- [ ] Signing decision (DEC-012) applied or SmartScreen warning documented
+
+### US-0909 Documentation
+`P0 · 5 pts · Deps: all features · Status: Backlog`
+- [ ] Install, user guide, extension setup, troubleshooting, backup/restore, developer setup, architecture
+
+**Sprint 9 exit:** a fresh Windows machine can install, configure, use, back up and restore the app without developer tools.

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+target/
+*.tsbuildinfo
+.env
+.env.*
+*.pem
+*.crx
+.DS_Store

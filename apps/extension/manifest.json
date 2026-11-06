@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "AI Workspace Manager Companion",
+  "version": "0.0.1",
+  "description": "Optional companion that reports AI quota-limit state to AI Workspace Manager. Never reads conversation content.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmCPgsVy7Fye8JFkCn0/SpuVhZtZ8s+t0ClGoPZWwy2gggVew3WJTyeZnb0qMTgy7eZRwC7p1ETH7pmz48l1vyxAiXsyKrTViBm5EEKW9+14b9yej6mAtvqln5aJ3YWXzWEWq2oryC1zdOeJGX9+Nwp6a/yZalrqsqntrpKPSwvqpY/7wyy0rjhXWlXmzBOLaL5lFUY5BWJvo4apbcexAPRqUCJkhI0lSUcYGQ4gmoDoiCcAgjnI4YCpK1bcb4DBvpLgM308tlnjHuvGdD4QvwDwN7r1nt+GvX25+uZHMCQJOdlaG5t76VTYMcnY34oEJ+C8/5aUgxuay4ncZw4p8MwIDAQAB",
+  "minimum_chrome_version": "116",
+  "background": { "service_worker": "dist/background/service-worker.js", "type": "module" },
+  "permissions": ["nativeMessaging", "storage"],
+  "host_permissions": []
+}

@@ -1,0 +1,129 @@
+{
+  "project": {
+    "name": "AI Workspace Manager",
+    "phase": "Sprint 0, Foundation",
+    "startDate": "2026-11-06",
+    "targetDate": "2027-05-14"
+  },
+  "updated": "2026-11-06",
+  "sprintWeeks": {
+    "1.5": 1
+  },
+  "labels": {
+    "you": "you",
+    "me": "Claude"
+  },
+  "extraStats": [
+    {
+      "k": "Automated checks",
+      "v": "5 of 5",
+      "d": "format, lint, types, build, extension ID",
+      "tone": "ok"
+    }
+  ],
+  "notes": {
+    "US-0001": "Checks pass on Linux. <b>Needs a Windows run and cargo check</b> before Done.",
+    "US-0002": "Needs the Rust toolchain on your Windows machine.",
+    "US-0010": "Waiting for your decision (see Decisions)."
+  },
+  "history": [
+    {
+      "d": "2026-11-06",
+      "p": 0
+    }
+  ],
+  "decisionsYou": [
+    {
+      "id": "DEC-013",
+      "t": "Localization scope",
+      "d": "Settings lists a language option, but nothing translates yet.",
+      "rec": "English only for the MVP; revisit in Phase 2.",
+      "blocks": "US-0010, Sprint 0 closure"
+    },
+    {
+      "id": "CADENCE",
+      "t": "Confirm sprint cadence and target date",
+      "d": "Dates assume two-week sprints from 2026-11-06 and about 35 points per sprint. The target date is derived from that.",
+      "rec": "Keep it, then recalibrate after Sprint 1.",
+      "blocks": "Plan and forecast accuracy"
+    }
+  ],
+  "decisionsMe": [
+    {
+      "id": "DEC-004",
+      "t": "SQLx or rusqlite",
+      "d": "Decides how the repository layer and migrations are written.",
+      "rec": "Pick in US-0101, favouring simple migrations and the Online Backup API.",
+      "blocks": "Sprint 1"
+    },
+    {
+      "id": "EXT-BUNDLE",
+      "t": "Bundler for the extension",
+      "d": "tsc output keeps bare imports that Chrome cannot load.",
+      "rec": "Add a small bundler in US-0701.",
+      "blocks": "Sprint 7B"
+    }
+  ],
+  "lockedTitle": "Locked in docs/DECISIONS.md",
+  "locked": [
+    {
+      "id": "DEC-002",
+      "t": "Desktop process is the only database writer",
+      "d": "Native host and extension never open SQLite."
+    },
+    {
+      "id": "DEC-003",
+      "t": "UTC instants, date-only fields, no stored local times",
+      "d": "Durations are always derived."
+    },
+    {
+      "id": "DEC-006",
+      "t": "Crash recovery asks keep or truncate",
+      "d": "Uses a heartbeat written about every 60 seconds."
+    },
+    {
+      "id": "DEC-007",
+      "t": "Project switch and archive blocked during a session",
+      "d": "Enforced by database triggers."
+    },
+    {
+      "id": "DEC-016",
+      "t": "Extension ID pinned",
+      "d": "bffbefajnnmbfldnpgdndhaalggahalh, provisional until Spike 0."
+    },
+    {
+      "id": "DEC-021",
+      "t": "TypeScript pinned to 6.x",
+      "d": "typescript-eslint does not support 7.0 yet."
+    }
+  ],
+  "blockers": [
+    {
+      "id": "ENV-RUST",
+      "t": "Rust and Tauri cannot be built in my sandbox",
+      "d": "US-0002 and the native-host check need your Windows machine. Commands are in the root README."
+    }
+  ],
+  "next": [
+    {
+      "who": "you",
+      "t": "On Windows: run pnpm install, pnpm check and pnpm rust:check",
+      "d": "Tell me the result so I can close US-0001."
+    },
+    {
+      "who": "you",
+      "t": "Answer DEC-013 and confirm the cadence",
+      "d": "Unblocks US-0010."
+    },
+    {
+      "who": "me",
+      "t": "Add testing infrastructure (US-0005)",
+      "d": "Vitest and CI first; Playwright config needs a browser download."
+    },
+    {
+      "who": "me",
+      "t": "Build the application shell (US-0003)",
+      "d": "Sidebar, header, dark theme, loading and error states."
+    }
+  ]
+}
