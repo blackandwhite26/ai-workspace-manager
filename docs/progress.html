@@ -205,7 +205,7 @@ const DATA = {
     "targetDate": "2027-05-14"
   },
   "updated": "2026-11-06",
-  "head": "2308ad4",
+  "head": "cc81ef8",
   "labels": {
     "you": "you",
     "me": "Claude"
@@ -223,9 +223,14 @@ const DATA = {
   "extraStats": [
     {
       "k": "Automated checks",
-      "v": "5 of 5",
-      "d": "format, lint, types, build, extension ID",
+      "v": "6 of 6",
+      "d": "format, lint, types, build, tests, extension ID",
       "tone": "ok"
+    },
+    {
+      "k": "Tests",
+      "v": "6 passing",
+      "d": "shared-types and extension ID"
     }
   ],
   "sources": [
@@ -235,7 +240,7 @@ const DATA = {
   "metrics": [
     {
       "k": "commits",
-      "v": 1
+      "v": 3
     },
     {
       "k": "stories done",
@@ -281,8 +286,9 @@ const DATA = {
         {
           "id": "US-0005",
           "t": "Testing infrastructure",
-          "s": "open",
-          "pts": 5
+          "s": "progress",
+          "pts": 5,
+          "note": "Vitest, coverage and CI are written. <b>Rust test and CI not yet run</b>; browser mode and Playwright come with the UI."
         },
         {
           "id": "US-0010",
@@ -956,8 +962,8 @@ const DATA = {
   "next": [
     {
       "who": "you",
-      "t": "On Windows: run pnpm install, pnpm check and pnpm rust:check",
-      "d": "Tell me the result so I can close US-0001."
+      "t": "On Windows: run pnpm install, pnpm check, pnpm rust:check and pnpm rust:test",
+      "d": "Tell me the result so I can close US-0001 and confirm US-0005's Rust part."
     },
     {
       "who": "you",
@@ -965,14 +971,14 @@ const DATA = {
       "d": "Unblocks US-0010."
     },
     {
-      "who": "me",
-      "t": "Add testing infrastructure (US-0005)",
-      "d": "Vitest and CI first; Playwright config needs a browser download."
+      "who": "you",
+      "t": "Push the repo to GitHub to run the CI workflow",
+      "d": "Optional but it proves the Windows build."
     },
     {
       "who": "me",
       "t": "Build the application shell (US-0003)",
-      "d": "Sidebar, header, dark theme, loading and error states."
+      "d": "Sidebar, header, dark theme, loading and error states, then browser-mode tests."
     }
   ]
 }
