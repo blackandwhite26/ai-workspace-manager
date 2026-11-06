@@ -4,3 +4,4 @@ target
 pnpm-lock.yaml
 docs/progress.html
 docs
+coverage

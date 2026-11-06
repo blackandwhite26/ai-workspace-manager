@@ -27,7 +27,10 @@ scripts/           extension-id.mjs, update-progress.mjs
 ```bash
 pnpm install
 pnpm check          # format, lint, typecheck, build, extension ID
+pnpm test           # Vitest
+pnpm test:coverage  # Vitest with coverage
 pnpm rust:check     # cargo check on the native host
+pnpm rust:test      # cargo test on the native host
 pnpm progress       # regenerate docs/progress.html
 ```
 

@@ -81,12 +81,17 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 **Tests:** Vitest browser-mode component tests; axe check.
 
 ### US-0005 Testing infrastructure
-`P0 · 5 pts · Deps: 0001 · Status: Backlog`
+`P0 · 5 pts · Deps: 0001 · Status: In Progress`
 **Story:** As a developer, I want tests and CI so regressions are caught.
-- [ ] Vitest, browser mode, Playwright, Rust test commands configured
-- [ ] CI workflow with lint, type-check, tests, coverage report
+- [x] Vitest configured (`pnpm test`; 6 tests passing)
+- [ ] Browser-mode testing configured (needs a browser download and the first React components, so it lands with US-0003/US-0004)
+- [ ] Playwright configured (same constraint)
+- [x] Rust test command configured (`pnpm rust:test`; **not yet run**, no Rust toolchain in the authoring sandbox)
+- [x] CI workflow written (`.github/workflows/ci.yml`; **not yet run on GitHub**)
+- [x] Lint and type-check scripts
+- [x] Test coverage reporting (`pnpm test:coverage`)
 
-**Tests:** CI green on a sample test of each kind.
+**Tests:** shared-types protocol constants; extension ID derivation and manifest permissions.
 
 ### US-0010 Decide i18n scope — NEW
 `P0 · 2 pts · Deps: none · Status: Ready`

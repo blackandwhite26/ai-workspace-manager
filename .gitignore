@@ -7,3 +7,5 @@ target/
 *.pem
 *.crx
 .DS_Store
+
+coverage/

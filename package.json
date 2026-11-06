@@ -16,14 +16,19 @@
     "progress": "node scripts/update-progress.mjs",
     "verify:extension-id": "node scripts/extension-id.mjs --check",
     "rust:check": "cargo check --manifest-path apps/native-host/Cargo.toml",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build && pnpm verify:extension-id"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build && pnpm test && pnpm verify:extension-id",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "rust:test": "cargo test --manifest-path apps/native-host/Cargo.toml"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.0",
     "eslint": "^10.14.0",
     "prettier": "^3.9.10",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.72.1"
+    "typescript-eslint": "^8.72.1",
+    "vitest": "^5.1.0"
   },
   "type": "module"
 }

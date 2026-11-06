@@ -14,14 +14,18 @@ Start: 2026-11-06
 - [x] Monorepo scaffold: pnpm workspace, shared-types, extension (pinned key), desktop (Vite + React skeleton), native-host stub
 - [x] Lint, format, strict TypeScript, build and extension-ID check pass from a clean copy
 
+- [x] Vitest, coverage and CI workflow added (6 tests passing)
+
 ## In Review
 - [ ] US-0001 Initialize monorepo (needs a Windows run and `cargo check`)
+
+## In Progress
+- [ ] US-0005 Testing infrastructure (browser mode and Playwright still to do; Rust test and CI not yet run)
 
 ## Pending
 - [ ] US-0010 Decide i18n scope (needs your decision)
 - [ ] US-0002 Configure Tauri (needs Rust toolchain on your machine)
 - [ ] US-0003 Application shell
-- [ ] US-0005 Testing infrastructure
 - [ ] US-0004 Reusable UI components (P1)
 
 ## Blockers
