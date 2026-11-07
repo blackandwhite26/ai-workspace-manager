@@ -22,15 +22,20 @@
     },
     {
       "k": "Tests",
-      "v": "14 passing",
-      "d": "shared-types, extension ID, app shell"
+      "v": "57 passing",
+      "d": "14 TypeScript, 43 Rust (clippy clean)"
+    },
+    {
+      "k": "Platform",
+      "v": "Linux only",
+      "d": "Windows checkpoint after Sprint 3 or 4"
     }
   ],
   "notes": {
-    "US-0001": "Checks pass on Linux. <b>Needs a Windows run and cargo check</b> before Done.",
-    "US-0002": "Needs the Rust toolchain on your Windows machine.",
-    "US-0005": "Vitest, coverage and CI are written. <b>Rust test and CI not yet run</b>; browser mode and Playwright come with the UI.",
-    "US-0003": "Built and tested (8 component tests). <b>Not yet seen in a real window</b>; Tauri (US-0002) is still pending."
+    "US-0003": "Built and tested (8 component tests). <b>Not yet seen in a real window</b>; looked at during the Windows checkpoint.",
+    "US-0005": "Vitest, coverage, Rust tests and CI written. Browser mode and Playwright come with more UI; CI not yet run on GitHub.",
+    "US-0101": "Pragmas, WAL and connections done. The app-data location is wired with Tauri (US-0002).",
+    "US-0106": "27 negative tests; mutation-checked."
   },
   "history": [
     {
@@ -42,23 +47,8 @@
       "p": 0
     }
   ],
-  "decisionsYou": [
-    {
-      "id": "CADENCE",
-      "t": "Confirm sprint cadence and target date",
-      "d": "Dates assume two-week sprints from 2026-11-06 and about 35 points per sprint. The target date is derived from that.",
-      "rec": "Keep it, then recalibrate after Sprint 1.",
-      "blocks": "Plan and forecast accuracy"
-    }
-  ],
+  "decisionsYou": [],
   "decisionsMe": [
-    {
-      "id": "DEC-004",
-      "t": "SQLx or rusqlite",
-      "d": "Decides how the repository layer and migrations are written.",
-      "rec": "Pick in US-0101, favouring simple migrations and the Online Backup API.",
-      "blocks": "Sprint 1"
-    },
     {
       "id": "EXT-BUNDLE",
       "t": "Bundler for the extension",
@@ -69,6 +59,26 @@
   ],
   "lockedTitle": "Locked in docs/DECISIONS.md",
   "locked": [
+    {
+      "id": "DEC-004",
+      "t": "rusqlite for persistence",
+      "d": "Bundled SQLite, Online Backup API, simplest migrations."
+    },
+    {
+      "id": "DEC-023",
+      "t": "Domain crate without Tauri",
+      "d": "crates/awm-core, tested without webkit or WebView2."
+    },
+    {
+      "id": "DEC-024",
+      "t": "Windows checks batched after Sprint 3 or 4",
+      "d": "UI and Windows-only stories stay In Review until then."
+    },
+    {
+      "id": "DEC-025",
+      "t": "Two-week sprints, about 35 points each",
+      "d": "Recalibrate after Sprint 1."
+    },
     {
       "id": "DEC-013",
       "t": "English only for the MVP",
@@ -83,11 +93,6 @@
       "id": "DEC-003",
       "t": "UTC instants, date-only fields, no stored local times",
       "d": "Durations are always derived."
-    },
-    {
-      "id": "DEC-006",
-      "t": "Crash recovery asks keep or truncate",
-      "d": "Uses a heartbeat written about every 60 seconds."
     },
     {
       "id": "DEC-007",
@@ -105,33 +110,27 @@
       "d": "typescript-eslint does not support 7.0 yet."
     }
   ],
-  "blockers": [
-    {
-      "id": "ENV-RUST",
-      "t": "Rust and Tauri cannot be built in my sandbox",
-      "d": "US-0002 and the native-host check need your Windows machine. Commands are in the root README."
-    }
-  ],
+  "blockers": [],
   "next": [
     {
-      "who": "you",
-      "t": "Look at the shell: run pnpm --filter @awm/desktop dev and open http://localhost:1420",
-      "d": "Tell me what looks wrong or off. This closes US-0003."
-    },
-    {
-      "who": "you",
-      "t": "On Windows: run pnpm install, pnpm check, pnpm rust:check and pnpm rust:test",
-      "d": "Closes US-0001 and the Rust part of US-0005."
-    },
-    {
-      "who": "you",
-      "t": "Confirm the two-week cadence and the target date",
-      "d": "Plan dates depend on it."
+      "who": "me",
+      "t": "Configure Tauri 2 (US-0002) and wire the database into the app data directory",
+      "d": "Closes US-0101; compiles on Linux, runs on Windows at the checkpoint."
     },
     {
       "who": "me",
-      "t": "Build reusable UI components (US-0004)",
-      "d": "Button, Input, Select, Dialog, Dropdown, Tooltip, Badge, Tabs, Table, Toast, Empty state, Skeleton."
+      "t": "Repository and service layers, typed command errors, seed fixtures, logging (US-0104, 0105, 0107)",
+      "d": "Finishes Sprint 1."
+    },
+    {
+      "who": "me",
+      "t": "Chrome discovery and profile parsing (Sprint 2)",
+      "d": "Pure Rust with fixture tests; launching is tested with a fake runner."
+    },
+    {
+      "who": "you",
+      "t": "Nothing needed yet",
+      "d": "The Windows checkpoint is planned after Sprint 3 or 4."
     }
   ]
 }

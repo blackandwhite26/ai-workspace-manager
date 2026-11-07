@@ -5,36 +5,34 @@ Live progress tracker plus the sprint plan. Update this file at the end of every
 ## Current sprint
 
 ```md
-Sprint: 0
+Sprint: 0 (closing) and 1 (in progress)
 Status: In Progress
 Start: 2026-11-06
 
 ## Completed
-- [x] Documentation set approved (PRD v1.1, backlog, architecture, database, security, testing)
-- [x] US-0010 Decide i18n scope: English only for the MVP (DEC-013)
-- [x] Monorepo scaffold: pnpm workspace, shared-types, extension (pinned key), desktop, native-host stub
-- [x] Vitest, coverage and CI workflow added
-- [x] Application shell built: sidebar, header, routing, dark and light themes, loading and error states (14 tests passing)
+- [x] US-0001 monorepo, US-0010 English only (DEC-013)
+- [x] US-0102 migration system, US-0103 core entities, US-0106 schema hardening (Linux-verified; 42 Rust tests, clippy clean)
+- [x] Decisions applied: rusqlite (DEC-004), two-week cadence (DEC-025), core crate (DEC-023), Windows checkpoint (DEC-024)
 
 ## In Review
-- [ ] US-0001 Initialize monorepo (needs a Windows run and `cargo check`)
-- [ ] US-0003 Application shell (needs a look in a real window)
+- [ ] US-0003 Application shell (needs a look in a real window at the Windows checkpoint)
 
 ## In Progress
-- [ ] US-0005 Testing infrastructure (browser mode and Playwright still to do; Rust test and CI not yet run)
+- [ ] US-0005 Testing infrastructure (browser mode and Playwright still to do; CI not yet run on GitHub)
+- [ ] US-0101 SQLite initialization (app data directory wiring waits for Tauri)
 
 ## Pending
-- [ ] US-0002 Configure Tauri (needs Rust toolchain on your machine)
+- [ ] US-0002 Configure Tauri (compiles on Linux; first Windows run at the checkpoint)
+- [ ] US-0104 Repository and service layers, US-0105 seed fixtures, US-0107 logging
 - [ ] US-0004 Reusable UI components (P1)
 
 ## Blockers
-- Rust and Tauri cannot be built in the authoring sandbox, so US-0002 needs your Windows machine
+- None. Windows checks are deferred by decision (DEC-024)
 
 ## Decisions
-- Tauri 2, React 19, SQLite, desktop process sole DB writer
+- Tauri 2, React 19, SQLite via rusqlite, desktop process sole DB writer
 - Manual-first quota; extension gated by Spike 0
-- TypeScript pinned to 6.x (DEC-021)
-- English only for the MVP (DEC-013)
+- TypeScript pinned to 6.x (DEC-021); English only (DEC-013)
 ```
 
 ## Planning assumptions

@@ -10,6 +10,7 @@ Start with [`docs/README.md`](docs/README.md). Live status: open [`docs/progress
 apps/desktop       Vite + React skeleton (Tauri added in US-0002)
 apps/extension     Manifest V3 companion, pinned extension key
 apps/native-host   Rust native messaging host (stub)
+crates/awm-core    Rust domain logic and SQLite persistence (migrations, tests)
 packages/shared-types
 docs/              PRD, backlog, architecture, database, security, testing, progress
 scripts/           extension-id.mjs, update-progress.mjs
@@ -29,8 +30,9 @@ pnpm install
 pnpm check          # format, lint, typecheck, build, extension ID
 pnpm test           # Vitest
 pnpm test:coverage  # Vitest with coverage
-pnpm rust:check     # cargo check on the native host
-pnpm rust:test      # cargo test on the native host
+pnpm rust:check     # cargo check --workspace
+pnpm rust:test      # cargo test --workspace
+pnpm rust:lint      # rustfmt and clippy
 pnpm progress       # regenerate docs/progress.html
 ```
 

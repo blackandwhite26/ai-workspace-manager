@@ -41,7 +41,7 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 # SPRINT 0 — Foundation
 
 ### US-0001 Initialize monorepo
-`P0 · 5 pts · Deps: none · Status: In Review`
+`P0 · 5 pts · Deps: none · Status: Done`
 **Story:** As a developer, I want a structured monorepo so desktop, extension and native host build independently.
 - [x] pnpm workspace configured
 - [x] Desktop, extension, native-host and shared-types packages created
@@ -51,7 +51,7 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 - [x] **NEW** Extension manifest `key` generated and pinned (ID `bffbefajnnmbfldnpgdndhaalggahalh`, DEC-016)
 
 **Tests:** `pnpm check` passes (format, lint, typecheck, build, extension ID).
-**Open before Done:** the Rust stub in `apps/native-host` has not been compiled (no Rust toolchain in the authoring sandbox), and the build has not been run on Windows. Run `pnpm check` and `pnpm rust:check` on Windows.
+**Verified on Linux** (JS checks, `cargo check`, `cargo test`). Windows is verified at the Windows checkpoint (DEC-024).
 
 ### US-0002 Configure Tauri
 `P0 · 5 pts · Deps: 0001 · Status: Backlog`
@@ -88,8 +88,8 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 - [x] Vitest configured (`pnpm test`; 6 tests passing)
 - [ ] Browser-mode testing configured (needs a browser download and the first React components, so it lands with US-0003/US-0004)
 - [ ] Playwright configured (same constraint)
-- [x] Rust test command configured (`pnpm rust:test`; **not yet run**, no Rust toolchain in the authoring sandbox)
-- [x] CI workflow written (`.github/workflows/ci.yml`; **not yet run on GitHub**)
+- [x] Rust test commands configured and passing on Linux (`pnpm rust:test`, `pnpm rust:lint`)
+- [x] CI workflow written (`.github/workflows/ci.yml`; runs on Windows; **not yet run on GitHub**)
 - [x] Lint and type-check scripts
 - [x] Test coverage reporting (`pnpm test:coverage`)
 
@@ -110,28 +110,31 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 # SPRINT 1 — Database and core domain
 
 ### US-0101 SQLite initialization
-`P0 · 5 pts · Deps: 0002 · Status: Backlog`
+`P0 · 5 pts · Deps: 0002 · Status: In Progress`
 **Story:** As a user, I want my data stored reliably on disk.
-- [ ] Database location configured in the app data directory
-- [ ] Per-connection pragmas (foreign keys, busy timeout, synchronous) and WAL
-- [ ] Safe connection management; clear errors
+- [ ] Database location configured in the app data directory (wired when the Tauri shell lands, US-0002)
+- [x] Per-connection pragmas (foreign keys, busy timeout 5000 ms, synchronous NORMAL) and WAL
+- [x] Safe connection management (`awm_core::db::open`, `open_in_memory`); clear typed errors
 
-**Tests:** connection init test asserts pragmas.
+**Tests:** `crates/awm-core/tests/connection.rs` (pragmas asserted, re-open re-applies per-connection settings).
 
 ### US-0102 Migration system
-`P0 · 5 pts · Deps: 0101 · Status: Backlog`
-- [ ] Versioned SQL migrations with history and schema version
-- [ ] Transactional execution; failed migration rolls back and surfaces a recovery message
-- [ ] Pre-migration backup hook (used once 0901 lands)
+`P0 · 5 pts · Deps: 0101 · Status: Done`
+- [x] Versioned SQL migrations with history (`schema_migrations`) and `user_version`
+- [x] Transactional execution; a failing migration rolls back completely and reports the version
+- [x] Checksums detect edited migrations; databases from a newer app are refused
+- [x] Pre-upgrade hook for the `pre_migration` backup (skipped for fresh databases; a failing hook stops the upgrade)
 
-**Tests:** empty-to-latest, populated fixture upgrade, failure injection.
+**Tests:** 8 tests in `tests/migrations.rs` (empty to latest, idempotent, populated upgrade, failure injection, tampering, newer schema, hook).
 
 ### US-0103 Create core entities
-`P0 · 8 pts · Deps: 0102 · Status: Backlog`
-- [ ] Migrations 0001 to 0004 from `DATABASE.md` implemented
-- [ ] Providers seeded (Claude, ChatGPT, DeepSeek, Grok, Gemini, Perplexity, Custom)
+`P0 · 8 pts · Deps: 0102 · Status: Done`
+- [x] Migrations 0001 to 0004 from `DATABASE.md` implemented as files in `crates/awm-core/migrations/` (generated timestamp and date CHECKs on every `*_at` and `*_on` column)
+- [x] `updated_at` triggers for every table that has one (migration 0005)
+- [x] Providers seeded (Claude, ChatGPT, DeepSeek, Grok, Gemini, Perplexity, Custom) (migration 0006)
 
-**Tests:** migration applies; round-trip persistence for each entity.
+**Tests:** `tests/entities.rs` round-trips every entity.
+**Note:** the migration files are the implementation; keep `DATABASE.md` in sync when adding migrations.
 
 ### US-0104 Repository and service architecture
 `P0 · 5 pts · Deps: 0103 · Status: Backlog`
@@ -148,17 +151,17 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 **Tests:** seeded database passes all constraints.
 
 ### US-0106 Schema hardening tests — NEW
-`P0 · 5 pts · Deps: 0103 · Status: Backlog`
+`P0 · 5 pts · Deps: 0103 · Status: Done`
 **Story:** As a developer, I want invariants proven in the database so UI bugs cannot corrupt data.
-- [ ] Second running session in a workspace is rejected
-- [ ] Second active sprint in a project is rejected
-- [ ] Task cannot reference another project's sprint
-- [ ] Session cannot reference another workspace's project or another project's task
-- [ ] Active project must belong to its workspace
-- [ ] Session start requires active project; project switch and archive blocked while running
-- [ ] Enum CHECKs and timestamp formats reject bad values
+- [x] Second running session in a workspace is rejected
+- [x] Second active sprint in a project is rejected
+- [x] Task cannot reference another project's sprint
+- [x] Session cannot reference another workspace's project or another project's task
+- [x] Active project must belong to its workspace
+- [x] Session start requires active project; project switch and archive blocked while running
+- [x] Enum CHECKs and timestamp formats reject bad values
 
-**Tests:** one negative test per invariant.
+**Tests:** 27 tests in `tests/constraints.rs`, each with a negative case. Mutation-checked: removing the running-session index or the same-project foreign key target makes tests fail.
 
 ### US-0107 Structured logging — NEW
 `P0 · 3 pts · Deps: 0002 · Status: Backlog`

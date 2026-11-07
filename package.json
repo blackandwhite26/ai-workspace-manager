@@ -15,11 +15,12 @@
     "format:check": "prettier --check .",
     "progress": "node scripts/update-progress.mjs",
     "verify:extension-id": "node scripts/extension-id.mjs --check",
-    "rust:check": "cargo check --manifest-path apps/native-host/Cargo.toml",
+    "rust:check": "cargo check --workspace",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build && pnpm test && pnpm verify:extension-id",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "rust:test": "cargo test --manifest-path apps/native-host/Cargo.toml"
+    "rust:test": "cargo test --workspace",
+    "rust:lint": "cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

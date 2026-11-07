@@ -32,6 +32,9 @@ AI website ──► Content script ──► MV3 service worker
 
 ## 3. Repository layout
 
+Note (DEC-023): persistence and domain logic live in `crates/awm-core`, a Rust library with no Tauri dependency. `apps/desktop/src-tauri` depends on it and only wires commands. The Cargo workspace root is the repository root.
+
+
 ```text
 ai-workspace-manager/
 ├── apps/
