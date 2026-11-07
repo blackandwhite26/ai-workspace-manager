@@ -204,8 +204,8 @@ const DATA = {
     "startDate": "2026-11-06",
     "targetDate": "2027-05-14"
   },
-  "updated": "2026-11-06",
-  "head": "cc81ef8",
+  "updated": "2026-11-07",
+  "head": "1e8702d",
   "labels": {
     "you": "you",
     "me": "Claude"
@@ -219,7 +219,12 @@ const DATA = {
     "open": 0,
     "blocked": 0
   },
-  "history": [],
+  "history": [
+    {
+      "d": "2026-11-06",
+      "p": 0
+    }
+  ],
   "extraStats": [
     {
       "k": "Automated checks",
@@ -229,8 +234,8 @@ const DATA = {
     },
     {
       "k": "Tests",
-      "v": "6 passing",
-      "d": "shared-types and extension ID"
+      "v": "14 passing",
+      "d": "shared-types, extension ID, app shell"
     }
   ],
   "sources": [
@@ -240,15 +245,15 @@ const DATA = {
   "metrics": [
     {
       "k": "commits",
-      "v": 3
+      "v": 5
     },
     {
       "k": "stories done",
-      "v": "0/84"
+      "v": "1/84"
     },
     {
       "k": "points",
-      "v": "0/427"
+      "v": "2/427"
     }
   ],
   "sprints": [
@@ -274,8 +279,9 @@ const DATA = {
         {
           "id": "US-0003",
           "t": "Build application shell",
-          "s": "open",
-          "pts": 5
+          "s": "review",
+          "pts": 5,
+          "note": "Built and tested (8 component tests). <b>Not yet seen in a real window</b>; Tauri (US-0002) is still pending."
         },
         {
           "id": "US-0004",
@@ -293,9 +299,8 @@ const DATA = {
         {
           "id": "US-0010",
           "t": "Decide i18n scope",
-          "s": "open",
-          "pts": 2,
-          "note": "Waiting for your decision (see Decisions)."
+          "s": "done",
+          "pts": 2
         }
       ],
       "start": "2026-11-06",
@@ -889,13 +894,6 @@ const DATA = {
   ],
   "decisionsYou": [
     {
-      "id": "DEC-013",
-      "t": "Localization scope",
-      "d": "Settings lists a language option, but nothing translates yet.",
-      "rec": "English only for the MVP; revisit in Phase 2.",
-      "blocks": "US-0010, Sprint 0 closure"
-    },
-    {
       "id": "CADENCE",
       "t": "Confirm sprint cadence and target date",
       "d": "Dates assume two-week sprints from 2026-11-06 and about 35 points per sprint. The target date is derived from that.",
@@ -921,6 +919,11 @@ const DATA = {
   ],
   "lockedTitle": "Locked in docs/DECISIONS.md",
   "locked": [
+    {
+      "id": "DEC-013",
+      "t": "English only for the MVP",
+      "d": "No i18n framework; revisit in Phase 2."
+    },
     {
       "id": "DEC-002",
       "t": "Desktop process is the only database writer",
@@ -962,23 +965,23 @@ const DATA = {
   "next": [
     {
       "who": "you",
+      "t": "Look at the shell: run pnpm --filter @awm/desktop dev and open http://localhost:1420",
+      "d": "Tell me what looks wrong or off. This closes US-0003."
+    },
+    {
+      "who": "you",
       "t": "On Windows: run pnpm install, pnpm check, pnpm rust:check and pnpm rust:test",
-      "d": "Tell me the result so I can close US-0001 and confirm US-0005's Rust part."
+      "d": "Closes US-0001 and the Rust part of US-0005."
     },
     {
       "who": "you",
-      "t": "Answer DEC-013 and confirm the cadence",
-      "d": "Unblocks US-0010."
-    },
-    {
-      "who": "you",
-      "t": "Push the repo to GitHub to run the CI workflow",
-      "d": "Optional but it proves the Windows build."
+      "t": "Confirm the two-week cadence and the target date",
+      "d": "Plan dates depend on it."
     },
     {
       "who": "me",
-      "t": "Build the application shell (US-0003)",
-      "d": "Sidebar, header, dark theme, loading and error states, then browser-mode tests."
+      "t": "Build reusable UI components (US-0004)",
+      "d": "Button, Input, Select, Dialog, Dropdown, Tooltip, Badge, Tabs, Table, Toast, Empty state, Skeleton."
     }
   ]
 }
