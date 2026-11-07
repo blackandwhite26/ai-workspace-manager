@@ -1,0 +1,29 @@
+import { Navigate, type RouteObject } from 'react-router';
+import { NotFound, RouteError } from '../components/feedback/RouteError';
+import { AppShell } from '../components/layout/AppShell';
+import { PlaceholderPage } from '../features/placeholder/PlaceholderPage';
+import { ALL_NAV_ITEMS } from './nav';
+
+/** Route table. Errors render inside the shell so navigation stays usable. */
+export function createAppRoutes(): RouteObject[] {
+  return [
+    {
+      path: '/',
+      element: <AppShell />,
+      children: [
+        {
+          errorElement: <RouteError />,
+          children: [
+            { index: true, element: <Navigate to="/overview" replace /> },
+            ...ALL_NAV_ITEMS.map((item): RouteObject => ({
+              path: item.path.slice(1),
+              element: <PlaceholderPage item={item} />,
+              handle: { title: item.label },
+            })),
+            { path: '*', element: <NotFound />, handle: { title: 'Not found' } },
+          ],
+        },
+      ],
+    },
+  ];
+}

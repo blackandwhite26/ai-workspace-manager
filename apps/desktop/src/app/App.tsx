@@ -1,3 +1,9 @@
+import { useMemo } from 'react';
+import { RouterProvider, createHashRouter } from 'react-router';
+import { createAppRoutes } from './router';
+
 export function App() {
-  return <h1>AI Workspace Manager</h1>;
+  // Hash routing keeps deep links working under the Tauri asset protocol.
+  const router = useMemo(() => createHashRouter(createAppRoutes()), []);
+  return <RouterProvider router={router} />;
 }

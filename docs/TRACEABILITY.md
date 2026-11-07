@@ -99,7 +99,6 @@ Feature → requirement → story → verification. Update in the same change th
 
 | Item | Where decided |
 |---|---|
-| Localization beyond English | DEC-013 |
 | Auto-update | DEC-014 |
 | Code signing | DEC-012 |
 | Extension distribution channel | Spike 0 (S1) |

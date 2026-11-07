@@ -19,9 +19,8 @@ Read in this order before starting Sprint 0.
 
 ## Open decisions to settle first
 
-1. DEC-013: localization scope (US-0010, Sprint 0).
-2. DEC-004: SQLx versus rusqlite (US-0101, Sprint 1).
-3. DEC-008 and DEC-020: confirm the manual-first quota stance and the 14-sprint plan.
+1. DEC-004: SQLx versus rusqlite (US-0101, Sprint 1).
+2. DEC-008 and DEC-020: confirm the manual-first quota stance and the 14-sprint plan.
 
 ## First steps for Sprint 0
 

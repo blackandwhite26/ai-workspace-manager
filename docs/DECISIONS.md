@@ -16,7 +16,7 @@ Lightweight ADR log. Add a row (and a short section if needed) whenever a requir
 | DEC-010 | Host-to-desktop IPC is a named pipe with current-user ACL and per-install secret | Proposed | Validate in Spike 0 (S3) |
 | DEC-011 | Per-user (HKCU) native host registration, no elevation | Proposed | Validate in Spike 0 (S2) |
 | DEC-012 | Code signing for installer and native host | Open | Decide after Spike 0 (S8), before Sprint 9 |
-| DEC-013 | Localization scope (English only versus framework) | Open | US-0010 |
+| DEC-013 | Localization scope: **English only for the MVP**; no i18n framework; revisit in Phase 2 | Accepted | US-0010 (2026-11-06) |
 | DEC-014 | Auto-update excluded from MVP | Proposed | US-0908 revisits |
 | DEC-015 | Default Quick Capture shortcut `Ctrl + Alt + Space`; no default global session shortcut | Accepted | PRD v1.1 |
 | DEC-016 | Extension ID pinned via manifest `key`. ID `bffbefajnnmbfldnpgdndhaalggahalh`. Private key discarded (nothing is signed yet); a new pair can be generated if Spike 0 picks Web Store distribution | Accepted (provisional) | US-0001; verify in Spike 0 (S1) |

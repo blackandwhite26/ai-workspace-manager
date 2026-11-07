@@ -11,21 +11,20 @@ Start: 2026-11-06
 
 ## Completed
 - [x] Documentation set approved (PRD v1.1, backlog, architecture, database, security, testing)
-- [x] Monorepo scaffold: pnpm workspace, shared-types, extension (pinned key), desktop (Vite + React skeleton), native-host stub
-- [x] Lint, format, strict TypeScript, build and extension-ID check pass from a clean copy
-
-- [x] Vitest, coverage and CI workflow added (6 tests passing)
+- [x] US-0010 Decide i18n scope: English only for the MVP (DEC-013)
+- [x] Monorepo scaffold: pnpm workspace, shared-types, extension (pinned key), desktop, native-host stub
+- [x] Vitest, coverage and CI workflow added
+- [x] Application shell built: sidebar, header, routing, dark and light themes, loading and error states (14 tests passing)
 
 ## In Review
 - [ ] US-0001 Initialize monorepo (needs a Windows run and `cargo check`)
+- [ ] US-0003 Application shell (needs a look in a real window)
 
 ## In Progress
 - [ ] US-0005 Testing infrastructure (browser mode and Playwright still to do; Rust test and CI not yet run)
 
 ## Pending
-- [ ] US-0010 Decide i18n scope (needs your decision)
 - [ ] US-0002 Configure Tauri (needs Rust toolchain on your machine)
-- [ ] US-0003 Application shell
 - [ ] US-0004 Reusable UI components (P1)
 
 ## Blockers
@@ -35,6 +34,7 @@ Start: 2026-11-06
 - Tauri 2, React 19, SQLite, desktop process sole DB writer
 - Manual-first quota; extension gated by Spike 0
 - TypeScript pinned to 6.x (DEC-021)
+- English only for the MVP (DEC-013)
 ```
 
 ## Planning assumptions

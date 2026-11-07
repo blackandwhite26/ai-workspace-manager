@@ -64,13 +64,15 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 **Tests:** smoke launch; Rust build in CI.
 
 ### US-0003 Build application shell
-`P0 · 5 pts · Deps: 0002 · Status: Backlog`
+`P0 · 5 pts · Deps: 0002 · Status: In Review`
 **Story:** As a user, I want navigation and layout so I can move around the app.
-- [ ] Sidebar with collapsible state, navigation, header, content layout
-- [ ] Dark theme; initial light support
-- [ ] Loading and error states
+- [x] Sidebar with collapsible state, navigation (three groups, nine pages), header, content layout
+- [x] Dark theme (default); initial light theme via a header toggle (persistence lands in US-0808)
+- [x] Loading state (inside the shell) and error states (page crash and unknown route stay inside the shell)
+- [x] Accessibility basics: landmarks, `aria-current`, `aria-expanded`, skip-to-content, visible focus, reduced-motion
 
-**Tests:** component tests for navigation; E2E route smoke.
+**Tests:** 8 component tests (navigation, redirect, active link, not found, collapse, theme, loading, crash containment) under jsdom.
+**Open before Done:** not yet seen in a real window (no browser in the authoring sandbox). Run `pnpm --filter @awm/desktop dev` and look at it. US-0002 (Tauri) is a declared dependency and is not done yet, so the shell runs in a browser only.
 
 ### US-0004 Build reusable UI components
 `P1 · 8 pts · Deps: 0003 · Status: Backlog`
@@ -94,10 +96,10 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 **Tests:** shared-types protocol constants; extension ID derivation and manifest permissions.
 
 ### US-0010 Decide i18n scope — NEW
-`P0 · 2 pts · Deps: none · Status: Ready`
+`P0 · 2 pts · Deps: none · Status: Done`
 **Story:** As the product owner, I want a clear localization decision so Settings does not promise what does not exist.
-- [ ] DEC-013 recorded: English only for MVP, or framework and locales chosen
-- [ ] PRD FR-054 and Settings story updated accordingly
+- [x] DEC-013 recorded: English only for the MVP
+- [x] PRD FR-054 updated; Settings shows no language selector in the MVP
 
 **Tests:** n/a (decision record).
 

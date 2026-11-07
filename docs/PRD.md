@@ -134,7 +134,7 @@ P0 = required for the first usable release. P1 = desirable for first release; ma
 
 ### 3.2 Out of scope for MVP
 
-Cloud sync, authentication, subscription management, AI API integrations, AI conversation sync, automatic Git commits, Git push/pull, GitHub OAuth, remote collaboration, multi-user workspaces, mobile app, automatic code analysis, auto-update (decision pending, see DEC-014), localization beyond English (decision pending, see DEC-013).
+Cloud sync, authentication, subscription management, AI API integrations, AI conversation sync, automatic Git commits, Git push/pull, GitHub OAuth, remote collaboration, multi-user workspaces, mobile app, automatic code analysis, auto-update (decision pending, see DEC-014), localization beyond English (DEC-013: English only).
 
 ---
 
@@ -309,7 +309,7 @@ Rules:
 
 ### EPIC 13 — Settings
 
-- **FR-054 General:** theme, language (English only unless DEC-013 changes), startup, close-to-tray, defaults, date/time format, week start, time zone.
+- **FR-054 General:** theme, language (English only for the MVP, DEC-013; no language selector is shown), startup, close-to-tray, defaults, date/time format, week start, time zone.
 - **FR-055 Chrome:** executable, user data directory, refresh, mapping.
 - **FR-056 Notifications:** enable, per provider, reset reminders, backup, session.
 - **FR-057 Git:** executable, editor, refresh interval.
