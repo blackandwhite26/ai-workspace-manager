@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router';
 import { NAV_GROUPS } from '../../app/nav';
+import { AppStatus } from '../../features/appStatus/AppStatus';
 import { useUiStore } from '../../stores/ui';
 
 export function Sidebar() {
@@ -52,6 +53,11 @@ export function Sidebar() {
           </div>
         ))}
       </nav>
+      {collapsed ? null : (
+        <div className="border-t border-line px-4 py-3">
+          <AppStatus />
+        </div>
+      )}
     </aside>
   );
 }

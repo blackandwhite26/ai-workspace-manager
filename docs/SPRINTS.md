@@ -11,18 +11,18 @@ Start: 2026-11-06
 
 ## Completed
 - [x] US-0001 monorepo, US-0010 English only (DEC-013)
-- [x] US-0102 migration system, US-0103 core entities, US-0106 schema hardening (Linux-verified; 42 Rust tests, clippy clean)
-- [x] Decisions applied: rusqlite (DEC-004), two-week cadence (DEC-025), core crate (DEC-023), Windows checkpoint (DEC-024)
+- [x] US-0101 SQLite initialization, US-0102 migration system, US-0103 core entities, US-0106 schema hardening (Linux-verified)
+- [x] Frontend services layer; the running app shows `v0.0.0 · DB v6` (UI reaches Rust and the database)
+- [x] 68 tests passing (19 TypeScript, 49 Rust), clippy clean
 
 ## In Review
-- [ ] US-0003 Application shell (needs a look in a real window at the Windows checkpoint)
+- [ ] US-0002 Configure Tauri (runs on Linux; production build and Windows at the checkpoint)
+- [ ] US-0003 Application shell (seen on Linux; Windows look at the checkpoint)
 
 ## In Progress
 - [ ] US-0005 Testing infrastructure (browser mode and Playwright still to do; CI not yet run on GitHub)
-- [ ] US-0101 SQLite initialization (app data directory wiring waits for Tauri)
 
 ## Pending
-- [ ] US-0002 Configure Tauri (compiles on Linux; first Windows run at the checkpoint)
 - [ ] US-0104 Repository and service layers, US-0105 seed fixtures, US-0107 logging
 - [ ] US-0004 Reusable UI components (P1)
 

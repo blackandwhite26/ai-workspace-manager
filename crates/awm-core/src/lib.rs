@@ -4,5 +4,7 @@
 pub mod db;
 pub mod error;
 pub mod migrations;
+pub mod store;
 
 pub use error::{CoreError, CoreResult};
+pub use store::{Store, StoreInfo};

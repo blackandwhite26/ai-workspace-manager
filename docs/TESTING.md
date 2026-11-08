@@ -34,6 +34,20 @@ CI runs lint, type-check, Rust build and clippy, unit, component and integration
 | Quick Capture | E2E: minimized app, shortcut, save, task appears; failed save preserves input |
 | Notes | Markdown sanitizer XSS cases |
 
+## 2b. Visual check on Linux (authoring environment)
+
+Used before the Windows checkpoint. Requires Tauri's Linux libraries, `xvfb`, `imagemagick` and `xdotool`.
+
+```bash
+cd apps/desktop && pnpm exec vite --port 1420 --strictPort &     # debug builds load devUrl
+Xvfb :99 -screen 0 1400x900x24 &
+export DISPLAY=:99 WEBKIT_DISABLE_COMPOSITING_MODE=1 LIBGL_ALWAYS_SOFTWARE=1
+cargo build -p awm-desktop && ./target/debug/awm-desktop &
+import -window root shot.png          # screenshot; xdotool can click buttons
+```
+
+Linux uses WebKitGTK; Windows uses WebView2, so Windows still needs its own look (DEC-024).
+
 ## 3. Manual installed-build checklist
 
 Run on a clean Windows 11 VM for every release candidate.

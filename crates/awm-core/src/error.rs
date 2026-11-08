@@ -27,3 +27,53 @@ pub enum CoreError {
     #[error("pre-migration backup failed: {0}")]
     PreMigrationBackup(String),
 }
+
+impl CoreError {
+    /// Stable machine-readable code for the UI. Messages may change; codes must not.
+    pub fn code(&self) -> &'static str {
+        match self {
+            CoreError::Database(_) => "database",
+            CoreError::Io(_) => "io",
+            CoreError::Migration { .. } => "migration_failed",
+            CoreError::SchemaTooNew { .. } => "schema_too_new",
+            CoreError::MigrationHistory(_) => "migration_history",
+            CoreError::PreMigrationBackup(_) => "pre_migration_backup",
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_variant_has_a_distinct_stable_code() {
+        let errors = [
+            CoreError::Database(rusqlite::Error::QueryReturnedNoRows),
+            CoreError::Io(std::io::Error::other("x")),
+            CoreError::Migration {
+                version: 1,
+                name: "n",
+                source: rusqlite::Error::QueryReturnedNoRows,
+            },
+            CoreError::SchemaTooNew {
+                found: 2,
+                supported: 1,
+            },
+            CoreError::MigrationHistory("x".into()),
+            CoreError::PreMigrationBackup("x".into()),
+        ];
+        let mut codes: Vec<_> = errors.iter().map(CoreError::code).collect();
+        codes.sort_unstable();
+        codes.dedup();
+        assert_eq!(codes.len(), errors.len());
+        assert_eq!(
+            CoreError::SchemaTooNew {
+                found: 2,
+                supported: 1
+            }
+            .code(),
+            "schema_too_new"
+        );
+    }
+}

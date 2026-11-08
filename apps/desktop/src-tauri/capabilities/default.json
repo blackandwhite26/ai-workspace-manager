@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissions for the main window. Deny by default: add one permission per feature that needs it.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

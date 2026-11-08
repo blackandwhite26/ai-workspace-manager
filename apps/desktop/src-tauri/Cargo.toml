@@ -1,0 +1,21 @@
+[package]
+name = "awm-desktop"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+description = "AI Workspace Manager desktop shell (Tauri 2). Thin: commands only, logic lives in awm-core."
+
+[lib]
+name = "awm_desktop_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+awm-core = { path = "../../../crates/awm-core" }
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "2", features = [] }
+
+[dev-dependencies]
+tempfile = "3"

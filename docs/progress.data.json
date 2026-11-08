@@ -22,8 +22,8 @@
     },
     {
       "k": "Tests",
-      "v": "57 passing",
-      "d": "14 TypeScript, 43 Rust (clippy clean)"
+      "v": "68 passing",
+      "d": "19 TypeScript, 49 Rust (clippy clean)"
     },
     {
       "k": "Platform",
@@ -32,9 +32,9 @@
     }
   ],
   "notes": {
-    "US-0003": "Built and tested (8 component tests). <b>Not yet seen in a real window</b>; looked at during the Windows checkpoint.",
+    "US-0002": "Runs on Linux (screenshot in docs/screenshots). <b>Production build and Windows</b> at the checkpoint.",
+    "US-0003": "Seen in a real window on Linux (dark, light, collapsed). <b>Windows look</b> at the checkpoint.",
     "US-0005": "Vitest, coverage, Rust tests and CI written. Browser mode and Playwright come with more UI; CI not yet run on GitHub.",
-    "US-0101": "Pragmas, WAL and connections done. The app-data location is wired with Tauri (US-0002).",
     "US-0106": "27 negative tests; mutation-checked."
   },
   "history": [
@@ -114,23 +114,23 @@
   "next": [
     {
       "who": "me",
-      "t": "Configure Tauri 2 (US-0002) and wire the database into the app data directory",
-      "d": "Closes US-0101; compiles on Linux, runs on Windows at the checkpoint."
-    },
-    {
-      "who": "me",
-      "t": "Repository and service layers, typed command errors, seed fixtures, logging (US-0104, 0105, 0107)",
+      "t": "Repository and service layers, seed fixtures, structured logging (US-0104, 0105, 0107)",
       "d": "Finishes Sprint 1."
     },
     {
       "who": "me",
-      "t": "Chrome discovery and profile parsing (Sprint 2)",
-      "d": "Pure Rust with fixture tests; launching is tested with a fake runner."
+      "t": "Chrome discovery, profile parsing and launching (Sprint 2)",
+      "d": "Pure Rust with fixture tests; launching tested with a fake runner."
+    },
+    {
+      "who": "me",
+      "t": "Workspaces and projects (Sprint 3), then ask you for the Windows checkpoint",
+      "d": "One Windows run covers everything built so far."
     },
     {
       "who": "you",
       "t": "Nothing needed yet",
-      "d": "The Windows checkpoint is planned after Sprint 3 or 4."
+      "d": "Windows checkpoint is planned after Sprint 3 or 4."
     }
   ]
 }

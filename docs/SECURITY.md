@@ -41,7 +41,7 @@ Local database (projects, notes, sessions, quota history), backup files, Chrome 
 
 ### Tauri
 - Capabilities deny by default; grant per window. No wildcard shell execution. Scoped filesystem access.
-- Strict Content Security Policy. No remote content in the webview.
+- Strict Content Security Policy (applied: scripts and styles `self` only in production; the relaxed policy applies to the Vite dev server only). No remote content in the webview.
 - Markdown sanitized before rendering, so notes cannot become an XSS-to-native path.
 
 ### Data

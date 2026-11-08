@@ -54,25 +54,28 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 **Verified on Linux** (JS checks, `cargo check`, `cargo test`). Windows is verified at the Windows checkpoint (DEC-024).
 
 ### US-0002 Configure Tauri
-`P0 · 5 pts · Deps: 0001 · Status: Backlog`
+`P0 · 5 pts · Deps: 0001 · Status: In Review`
 **Story:** As a developer, I want a running Tauri 2 shell so features have a runtime to land in.
-- [ ] Tauri 2 starts, React renders, Rust compiles
-- [ ] Dev and production commands work; Windows build works
-- [ ] App metadata and window sizing configured
-- [ ] Capabilities start minimal (deny by default)
+- [x] Tauri 2 starts, React renders, Rust backend compiles (debug build launched under a virtual display on Linux; the window rendered the shell)
+- [ ] Development and production commands work (`pnpm app:dev` verified on Linux; `pnpm app:build` and the Windows installer not yet run)
+- [x] App metadata (name, identifier `com.aiworkspacemanager.app`) and window sizing (1280x800, minimum 900x600) configured
+- [x] Capabilities start minimal (`core:default` only); strict CSP in production, relaxed only for the dev server
+- [x] Thin command layer with stable error codes (`app_info`); logic stays in `awm-core`
 
-**Tests:** smoke launch; Rust build in CI.
+**Tests:** 2 command tests (`src-tauri`), 1 error-code test, plus a manual launch with screenshots (`docs/screenshots/`).
+**Open before Done:** Windows build and WebView2 run at the Windows checkpoint (DEC-024); production `tauri build`.
 
 ### US-0003 Build application shell
 `P0 · 5 pts · Deps: 0002 · Status: In Review`
 **Story:** As a user, I want navigation and layout so I can move around the app.
 - [x] Sidebar with collapsible state, navigation (three groups, nine pages), header, content layout
 - [x] Dark theme (default); initial light theme via a header toggle (persistence lands in US-0808)
+- [x] Footer shows app version and database schema version (`AppStatus`, through the services layer)
 - [x] Loading state (inside the shell) and error states (page crash and unknown route stay inside the shell)
 - [x] Accessibility basics: landmarks, `aria-current`, `aria-expanded`, skip-to-content, visible focus, reduced-motion
 
 **Tests:** 8 component tests (navigation, redirect, active link, not found, collapse, theme, loading, crash containment) under jsdom.
-**Open before Done:** not yet seen in a real window (no browser in the authoring sandbox). Run `pnpm --filter @awm/desktop dev` and look at it. US-0002 (Tauri) is a declared dependency and is not done yet, so the shell runs in a browser only.
+**Seen in a real window** (Tauri on Linux, WebKitGTK): dark, light and collapsed states render correctly (`docs/screenshots/`). **Open before Done:** look at it on Windows (WebView2) at the Windows checkpoint (DEC-024).
 
 ### US-0004 Build reusable UI components
 `P1 · 8 pts · Deps: 0003 · Status: Backlog`
@@ -110,13 +113,13 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 # SPRINT 1 — Database and core domain
 
 ### US-0101 SQLite initialization
-`P0 · 5 pts · Deps: 0002 · Status: In Progress`
+`P0 · 5 pts · Deps: 0002 · Status: Done`
 **Story:** As a user, I want my data stored reliably on disk.
-- [ ] Database location configured in the app data directory (wired when the Tauri shell lands, US-0002)
+- [x] Database location configured in the per-user app data directory (`Store::open`; verified in the running app: `<app data>/com.aiworkspacemanager.app/awm.db`)
 - [x] Per-connection pragmas (foreign keys, busy timeout 5000 ms, synchronous NORMAL) and WAL
-- [x] Safe connection management (`awm_core::db::open`, `open_in_memory`); clear typed errors
+- [x] Safe connection management (single connection behind a mutex that survives a panic in another holder); clear typed errors with stable codes
 
-**Tests:** `crates/awm-core/tests/connection.rs` (pragmas asserted, re-open re-applies per-connection settings).
+**Tests:** `tests/connection.rs` and `tests/store.rs`; the running app showed `DB v6` in the sidebar footer.
 
 ### US-0102 Migration system
 `P0 · 5 pts · Deps: 0101 · Status: Done`

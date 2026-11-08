@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["apps/native-host", "crates/awm-core"]
+members = ["apps/native-host", "crates/awm-core", "apps/desktop/src-tauri"]
 
 [workspace.package]
 edition = "2021"
