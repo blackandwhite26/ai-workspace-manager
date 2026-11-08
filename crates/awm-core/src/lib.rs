@@ -1,6 +1,7 @@
 //! Domain logic and persistence. Kept free of Tauri so it is fast to build and test.
 //! The desktop process is the only writer of the database (see docs/ARCHITECTURE.md).
 
+pub mod chrome;
 pub mod clock;
 pub mod db;
 pub mod error;

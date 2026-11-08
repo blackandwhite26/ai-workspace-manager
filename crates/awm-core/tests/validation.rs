@@ -66,3 +66,20 @@ fn json_values_follow_the_shared_contract() {
     let big = format!("\"{}\"", "x".repeat(validation::MAX_SETTING_VALUE_BYTES));
     assert!(validation::json_value(&big).is_err(), "over 64 KB");
 }
+
+#[test]
+fn chrome_profile_directories_follow_the_shared_contract() {
+    let c = &cases()["chromeProfileDirectory"];
+    for k in strings(&c["valid"]) {
+        assert!(
+            validation::chrome_profile_directory(&k).is_ok(),
+            "{k:?} should be valid"
+        );
+    }
+    for k in strings(&c["invalid"]) {
+        assert!(
+            validation::chrome_profile_directory(&k).is_err(),
+            "{k:?} should be invalid"
+        );
+    }
+}

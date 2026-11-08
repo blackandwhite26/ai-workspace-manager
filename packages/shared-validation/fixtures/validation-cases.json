@@ -71,5 +71,23 @@
   "jsonValue": {
     "valid": ["1", "\"dark\"", "{\"a\":[1,2,3]}", "null", "true"],
     "invalid": ["", "not json", "{bad", "{'a':1}"]
+  },
+  "chromeProfileDirectory": {
+    "valid": ["Default", "Profile 1", "Profile 12", "Profile 100"],
+    "invalid": [
+      "",
+      "default",
+      "Profile",
+      "Profile ",
+      "Profile 1a",
+      "Profile  1",
+      "Profile 1; calc",
+      "../Default",
+      "Default/../x",
+      "Guest Profile",
+      "System Profile",
+      "Profile -1",
+      "Profile 1\n"
+    ]
   }
 }

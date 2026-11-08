@@ -65,3 +65,23 @@ pub fn json_value(raw: &str) -> Result<(), ValidationError> {
         .map(|_| ())
         .map_err(|_| invalid("setting value", "must be valid JSON"))
 }
+
+/// `Default` or `Profile <digits>`. The same rule the launcher and the Local State parser apply.
+pub fn chrome_profile_directory(name: &str) -> Result<&str, ValidationError> {
+    if crate::chrome::local_state::is_profile_directory(name) {
+        Ok(name)
+    } else {
+        Err(invalid(
+            "Chrome profile",
+            "must be 'Default' or 'Profile <number>'",
+        ))
+    }
+}
+
+/// Optional free-text label: empty becomes `None`, otherwise the same rules as a name.
+pub fn optional_label(label: Option<&str>) -> Result<Option<String>, ValidationError> {
+    match label.map(|l| l.trim_matches(is_blank_char)) {
+        None | Some("") => Ok(None),
+        Some(l) => entity_name(l).map(Some),
+    }
+}

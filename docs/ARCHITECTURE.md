@@ -65,6 +65,8 @@ Create folders when a story needs them; do not create empty abstractions to matc
 
 Errors use one typed error enum mapped to stable codes the UI can display.
 
+Chrome (`awm_core::chrome`): `discovery` (executable and user data directory), `local_state` (untrusted JSON parser), `launch` (argument vectors through a `ProcessRunner`), `env` (the `Environment` trait with an in-memory implementation). Everything that touches the machine goes through `Environment` or `ProcessRunner`, so it is tested with fixtures and fakes. The launcher refuses profiles that do not exist on disk and passes `--user-data-dir` only for a user-chosen directory.
+
 ## 5. Frontend
 
 - React 19, Vite, TypeScript strict, Tailwind, Lucide.

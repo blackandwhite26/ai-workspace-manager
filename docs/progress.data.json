@@ -22,8 +22,8 @@
     },
     {
       "k": "Tests",
-      "v": "112 passing",
-      "d": "45 TypeScript, 67 Rust (clippy clean)"
+      "v": "167 passing",
+      "d": "61 TypeScript, 106 Rust (clippy clean)"
     },
     {
       "k": "Platform",
@@ -35,7 +35,10 @@
     "US-0002": "Runs on Linux (screenshot in docs/screenshots). <b>Production build and Windows</b> at the checkpoint.",
     "US-0003": "Seen in a real window on Linux (dark, light, collapsed). <b>Windows look</b> at the checkpoint.",
     "US-0005": "Vitest, coverage, Rust tests and CI written. Browser mode and Playwright come with more UI; CI not yet run on GitHub.",
-    "US-0151": "Needs Windows and a real Chrome. <b>Deferred to the Windows checkpoint</b> (DEC-026)."
+    "US-0151": "Needs Windows and a real Chrome. <b>Deferred to the Windows checkpoint</b> (DEC-026).",
+    "US-0204": "Works in the running app (register, edit, validation). <b>Windows look</b> at the checkpoint.",
+    "US-0205": "Real spawn verified against a fake chrome.exe. <b>Real Chrome</b> (already running, logins) at the checkpoint.",
+    "US-0206": "Seen in the running app. Columns for project, quota, session and last used arrive with those features."
   },
   "history": [
     {
@@ -63,6 +66,11 @@
   ],
   "lockedTitle": "Locked in docs/DECISIONS.md",
   "locked": [
+    {
+      "id": "DEC-027",
+      "t": "No Chrome registry lookup",
+      "d": "Three default paths plus a custom path are enough."
+    },
     {
       "id": "DEC-026",
       "t": "Spike 0 runs at the Windows checkpoint",
@@ -107,24 +115,19 @@
       "id": "DEC-007",
       "t": "Project switch and archive blocked during a session",
       "d": "Enforced by database triggers."
-    },
-    {
-      "id": "DEC-016",
-      "t": "Extension ID pinned",
-      "d": "bffbefajnnmbfldnpgdndhaalggahalh, provisional until Spike 0."
     }
   ],
   "blockers": [],
   "next": [
     {
       "who": "me",
-      "t": "Sprint 2: Chrome discovery, profile parsing, registration and launching",
-      "d": "Pure Rust with fixture tests; launching tested with a fake process runner; Profiles page."
+      "t": "Sprint 3: workspace management, project CRUD, active project, project overview, notes",
+      "d": "Reuses the repository, service and command pattern."
     },
     {
       "who": "me",
-      "t": "Sprint 3: workspaces and projects, then ask you for the Windows checkpoint",
-      "d": "One Windows run covers everything built so far, plus Spike 0."
+      "t": "Then ask you for the Windows checkpoint",
+      "d": "One Windows run covers Sprints 0 to 3, plus Spike 0."
     },
     {
       "who": "you",

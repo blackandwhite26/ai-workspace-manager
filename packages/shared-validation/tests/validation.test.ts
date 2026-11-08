@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
+  chromeProfileDirectorySchema,
+  chromeStatusSchema,
   entityNameSchema,
   jsonValueSchema,
   providerSchema,
@@ -12,6 +14,7 @@ interface Cases {
   settingKey: { valid: string[]; invalid: string[] };
   entityName: { valid: { input: string; normalized: string }[]; invalid: string[] };
   jsonValue: { valid: string[]; invalid: string[] };
+  chromeProfileDirectory: { valid: string[]; invalid: string[] };
 }
 
 const cases = JSON.parse(
@@ -48,7 +51,46 @@ describe('shared contract (same cases as the Rust tests)', () => {
   });
 });
 
+describe('chrome profile directory contract', () => {
+  it('matches the Rust rule on every shared case', () => {
+    for (const v of cases.chromeProfileDirectory.valid) {
+      expect(chromeProfileDirectorySchema.safeParse(v).success, JSON.stringify(v)).toBe(true);
+    }
+    for (const v of cases.chromeProfileDirectory.invalid) {
+      expect(chromeProfileDirectorySchema.safeParse(v).success, JSON.stringify(v)).toBe(false);
+    }
+  });
+});
+
 describe('native response shapes', () => {
+  it('accepts a Chrome status as the Rust side serializes it', () => {
+    const status = {
+      executable: { path: 'C:/Chrome/chrome.exe', source: 'local_app_data' },
+      executableProblem: null,
+      userDataDir: { path: 'C:/UD', localState: 'C:/UD/Local State', isCustom: false },
+      userDataProblem: null,
+      profiles: [
+        {
+          directory: 'Default',
+          displayName: 'Personal',
+          userName: null,
+          avatarIndex: 26,
+          isLastUsed: true,
+          existsOnDisk: true,
+          duplicateDisplayName: false,
+          workspace: null,
+        },
+      ],
+      missingProfiles: [],
+      warnings: [],
+    };
+    expect(chromeStatusSchema.safeParse(status).success).toBe(true);
+    expect(
+      chromeStatusSchema.safeParse({ ...status, executable: { path: 'x', source: 'registry' } })
+        .success,
+    ).toBe(false);
+  });
+
   it('accepts what the Rust side serializes', () => {
     expect(
       providerSchema.safeParse({

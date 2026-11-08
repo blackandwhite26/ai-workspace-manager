@@ -32,6 +32,12 @@ pub enum CoreError {
 
     #[error("conflict: {0}")]
     Conflict(String),
+
+    #[error("not found: {0}")]
+    NotFound(String),
+
+    #[error("{0}")]
+    Chrome(#[from] crate::chrome::ChromeError),
 }
 
 impl CoreError {
@@ -46,6 +52,8 @@ impl CoreError {
             CoreError::PreMigrationBackup(_) => "pre_migration_backup",
             CoreError::Validation(_) => "validation",
             CoreError::Conflict(_) => "conflict",
+            CoreError::NotFound(_) => "not_found",
+            CoreError::Chrome(e) => e.code(),
         }
     }
 }
@@ -75,6 +83,8 @@ mod tests {
                 reason: "r",
             }),
             CoreError::Conflict("x".into()),
+            CoreError::NotFound("x".into()),
+            CoreError::Chrome(crate::chrome::ChromeError::LocalStateMalformed),
         ];
         let mut codes: Vec<_> = errors.iter().map(CoreError::code).collect();
         codes.sort_unstable();

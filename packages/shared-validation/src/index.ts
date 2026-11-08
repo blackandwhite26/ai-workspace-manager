@@ -67,3 +67,84 @@ export const appInfoSchema = z.object({
   databasePath: z.string(),
 });
 export type AppInfo = z.infer<typeof appInfoSchema>;
+
+/** `Default` or `Profile <digits>`. Mirrors validation::chrome_profile_directory in Rust. */
+export const chromeProfileDirectorySchema = z
+  .string()
+  .regex(/^(Default|Profile [0-9]+)$/, "Must be 'Default' or 'Profile <number>'");
+
+const problemSchema = z.object({ code: z.string(), message: z.string() });
+export type Problem = z.infer<typeof problemSchema>;
+
+export const workspaceSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  providerId: z.string(),
+  providerAccountLabel: z.string().nullable(),
+  planTier: z.string().nullable(),
+  chromeProfileDirectory: z.string(),
+  chromeProfileName: z.string().nullable(),
+  isEnabled: z.boolean(),
+  monitoringEnabled: z.boolean(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+export type Workspace = z.infer<typeof workspaceSchema>;
+
+export const registerWorkspaceInputSchema = z.object({
+  name: entityNameSchema,
+  providerId: z.string().min(1),
+  chromeProfileDirectory: chromeProfileDirectorySchema,
+  chromeProfileName: z.string().nullable().optional(),
+  accountLabel: z.string().nullable().optional(),
+});
+export type RegisterWorkspaceInput = z.input<typeof registerWorkspaceInputSchema>;
+
+export const updateWorkspaceInputSchema = z.object({
+  name: entityNameSchema,
+  providerId: z.string().min(1),
+  accountLabel: z.string().nullable().optional(),
+});
+export type UpdateWorkspaceInput = z.input<typeof updateWorkspaceInputSchema>;
+
+export const chromePathsSchema = z.object({
+  executable: z.string().nullable(),
+  userDataDir: z.string().nullable(),
+});
+export type ChromePaths = z.infer<typeof chromePathsSchema>;
+
+export const chromeProfileEntrySchema = z.object({
+  directory: z.string(),
+  displayName: z.string(),
+  userName: z.string().nullable(),
+  avatarIndex: z.number().int().nonnegative().nullable(),
+  isLastUsed: z.boolean(),
+  existsOnDisk: z.boolean(),
+  duplicateDisplayName: z.boolean(),
+  workspace: z.object({ id: z.string(), name: z.string(), providerId: z.string() }).nullable(),
+});
+export type ChromeProfileEntry = z.infer<typeof chromeProfileEntrySchema>;
+
+export const chromeStatusSchema = z.object({
+  executable: z
+    .object({
+      path: z.string(),
+      source: z.enum(['custom', 'local_app_data', 'program_files', 'program_files_x86']),
+    })
+    .nullable(),
+  executableProblem: problemSchema.nullable(),
+  userDataDir: z
+    .object({ path: z.string(), localState: z.string(), isCustom: z.boolean() })
+    .nullable(),
+  userDataProblem: problemSchema.nullable(),
+  profiles: z.array(chromeProfileEntrySchema),
+  missingProfiles: z.array(
+    z.object({
+      workspaceId: z.string(),
+      workspaceName: z.string(),
+      chromeProfileDirectory: z.string(),
+    }),
+  ),
+  warnings: z.array(z.string()),
+});
+export type ChromeStatus = z.infer<typeof chromeStatusSchema>;

@@ -46,6 +46,10 @@ cargo build -p awm-desktop && ./target/debug/awm-desktop &
 import -window root shot.png          # screenshot; xdotool can click buttons
 ```
 
+To exercise Chrome discovery and launching without Chrome, point `LOCALAPPDATA` at a fixture:
+`$LOCALAPPDATA/Google/Chrome/Application/chrome.exe` (an executable script that records its arguments) and
+`$LOCALAPPDATA/Google/Chrome/User Data/Local State` plus one directory per profile. Add `AWM_SEED_DEV=1` to get registered workspaces.
+
 Linux uses WebKitGTK; Windows uses WebView2, so Windows still needs its own look (DEC-024).
 
 ## 3. Manual installed-build checklist

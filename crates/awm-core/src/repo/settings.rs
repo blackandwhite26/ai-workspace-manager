@@ -44,3 +44,8 @@ pub fn upsert(
     )?;
     Ok(())
 }
+
+pub fn delete(conn: &Connection, key: &str) -> CoreResult<()> {
+    conn.execute("DELETE FROM application_settings WHERE key = ?1", [key])?;
+    Ok(())
+}

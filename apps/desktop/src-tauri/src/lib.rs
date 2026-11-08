@@ -37,6 +37,13 @@ pub fn run() {
             commands::providers::list_providers,
             commands::settings::get_setting,
             commands::settings::set_setting,
+            commands::chrome::get_chrome_status,
+            commands::chrome::get_chrome_paths,
+            commands::chrome::set_chrome_paths,
+            commands::chrome::launch_chrome_profile,
+            commands::workspaces::list_workspaces,
+            commands::workspaces::register_workspace,
+            commands::workspaces::update_workspace,
         ])
         .run(tauri::generate_context!())
         .expect("error while running AI Workspace Manager");

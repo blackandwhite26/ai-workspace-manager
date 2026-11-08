@@ -1,8 +1,6 @@
 import { Link, isRouteErrorResponse, useRouteError } from 'react-router';
+import { buttonClass } from '../ui/classes';
 import { ErrorState } from './ErrorState';
-
-export const buttonClass =
-  'inline-flex items-center rounded-md border border-line bg-surface-2 px-3 py-1.5 text-fg hover:border-accent';
 
 function describe(error: unknown): string {
   if (isRouteErrorResponse(error)) return `${error.status} ${error.statusText}`;

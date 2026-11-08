@@ -194,50 +194,58 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 # SPRINT 2 — Chrome profile management
 
 ### US-0201 Detect Chrome installation
-`P0 · 3 pts · Deps: 0002 · Status: Backlog`
-- [ ] Check common install paths and registry; detect executable
-- [ ] Missing Chrome handled; custom executable path supported
+`P0 · 3 pts · Deps: 0002 · Status: Done`
+- [x] Check the default install locations from the PRD (`%LOCALAPPDATA%`, `%PROGRAMFILES%`, `%PROGRAMFILES(X86)%`), derived from environment variables, never hard-coded
+- [x] Detect the executable; a missing Chrome is reported with the paths that were searched
+- [x] Custom executable path supported: it wins, is never silently replaced, and must be named `chrome.exe` (or a Linux equivalent) and exist
+- Registry lookup was dropped from the criteria (DEC-027): the PRD lists only the three paths, and the custom path covers other installs
 
-**Tests:** fake filesystem fixtures.
+**Tests:** 7 tests in `tests/chrome.rs` with an in-memory environment.
 
 ### US-0202 Discover user data directory
-`P0 · 5 pts · Deps: 0201 · Status: Backlog`
-- [ ] Default and custom directory; locate `Local State`
-- [ ] Malformed metadata and inaccessible directories handled
+`P0 · 5 pts · Deps: 0201 · Status: Done`
+- [x] Default directory (`%LOCALAPPDATA%\Google\Chrome\User Data`) and a custom directory
+- [x] `Local State` located; each failure has its own code: directory not found, missing, `Local State` missing, unreadable, malformed
+- [x] Custom paths and imported values are validated; values from an unconfirmed import are ignored
 
-**Tests:** fixture and error-path tests.
+**Tests:** discovery, error-path and settings-trust tests.
 
 ### US-0203 Parse Chrome profiles
-`P0 · 8 pts · Deps: 0202 · Status: Backlog`
-- [ ] Profile directory names, display names, avatar metadata where present
-- [ ] `Default`, numbered profiles, deleted profiles detected; no duplicates
-- [ ] Output validated against the strict profile-name pattern
+`P0 · 8 pts · Deps: 0202 · Status: Done`
+- [x] Directory names, display names, user name, avatar index (Chrome's own avatar images are not loadable, so the UI shows initials)
+- [x] `Default` and numbered profiles; Chrome's own order, falling back to natural order; last-used flag
+- [x] Deleted profiles detected (`existsOnDisk`, and registered workspaces whose profile is gone)
+- [x] No duplicate entries (case-insensitive); profiles sharing a display name are flagged so the UI can show the directory
+- [x] Untrusted input: unsafe directory names ignored with a warning that does not echo them, text truncated and stripped of control characters, odd JSON shapes never panic
 
-**Tests:** fixture-based parser tests including identical display names.
+**Tests:** 13 parser tests including malformed and hostile fixtures.
 
 ### US-0204 Profile registration UI
-`P0 · 5 pts · Deps: 0203, 0103 · Status: Backlog`
-- [ ] Discovered profiles listed; assign provider; edit workspace name; confirm association
-- [ ] Provider assignment editable
+`P0 · 5 pts · Deps: 0203, 0103 · Status: In Review`
+- [x] Discovered profiles listed; Register or Edit per row
+- [x] Assign provider; edit workspace name and optional account label; save the mapping; confirm through a dialog
+- [x] Validation with the shared rules; service errors shown in the dialog with the input kept; Escape closes and focus returns
+- [x] One active workspace per Chrome profile, enforced in the core and the database
 
-**Tests:** component and integration tests.
+**Tests:** 14 Profiles page tests plus workspace service tests. **Open before Done:** look at it on Windows (WebView2).
 
 ### US-0205 Launch profile
-`P0 · 5 pts · Deps: 0201, 0203 · Status: Backlog`
-- [ ] Launch via argument vector with `--profile-directory`; existing user data directory preserved
-- [ ] Already-running Chrome and invalid profile handled; useful errors
+`P0 · 5 pts · Deps: 0201, 0203 · Status: In Review`
+- [x] Launches with an argument vector (`--profile-directory=<name>`), never a shell. Verified in the running app against a fake `chrome.exe`: `Profile 1` arrives as one argument
+- [x] Existing user data directory preserved: `--user-data-dir` is passed only when the user chose a custom one; a profile that does not exist on disk is never launched (Chrome would create it)
+- [x] Invalid profile names (argument injection attempts) refused; specific errors for each failure
+- [ ] Behaviour with Chrome already running (Chrome opens a window in the running instance; unverified without a real Chrome)
 
-**Tests:** launcher unit tests with fake process runner; manual login-preservation check.
+**Tests:** 8 launch tests plus service tests. **Open before Done:** real Chrome on Windows at the checkpoint (login sessions preserved).
 
 ### US-0206 Profiles page
-`P0 · 5 pts · Deps: 0204, 0205 · Status: Backlog`
-- [ ] Table per FR-004, search, provider filters, status indicators, Open Chrome, Refresh
+`P0 · 5 pts · Deps: 0204, 0205 · Status: In Review`
+- [x] Table with avatar, workspace, provider, Chrome profile, status; search; provider filter; status indicators (Registered, Not registered, Profile missing); Open Chrome; Refresh
+- [x] Chrome location form (custom executable and user data directory) and clear problem banners
+- [x] Empty state with a direct action; missing-profile section
+- [ ] FR-004 columns that depend on later features (current project, quota status, reset countdown, session status, last used) arrive with those stories
 
-**Tests:** component and E2E tests.
-
-**Sprint 2 exit:** profiles are discovered, assigned and launched without losing login sessions.
-
----
+**Tests:** component tests; seen in the running app (`docs/screenshots/profiles.png`). **Open before Done:** Windows look.
 
 # SPRINT 3 — Workspaces and projects
 

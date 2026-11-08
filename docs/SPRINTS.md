@@ -5,37 +5,30 @@ Live progress tracker plus the sprint plan. Update this file at the end of every
 ## Current sprint
 
 ```md
-Sprint: 1 complete; Sprint 0 closing; Sprint 2 next
+Sprint: 2 (Chrome) in review; Sprint 3 next
 Status: In Progress
 Start: 2026-11-06
 
 ## Completed
-- [x] Sprint 1 (Database and core domain): US-0101 to US-0107 all Done (Linux-verified)
-- [x] US-0001 monorepo, US-0010 English only (DEC-013)
-- [x] Layers: repository, service, command, services layer in the UI, typed errors, shared validation contract, logging, dev fixtures
-- [x] Real app run: seeded database and log file verified
-- [x] 112 tests passing (45 TypeScript, 67 Rust), clippy clean
+- [x] Sprint 1 (Database and core domain): US-0101 to US-0107
+- [x] Sprint 2 logic: US-0201 Chrome detection, US-0202 user data directory, US-0203 profile parsing (Done)
+- [x] Real-app checks: profiles discovered from a fake Chrome install, joined with workspaces, a missing profile blocked, launch arguments verified
+- [x] 167 tests passing (61 TypeScript, 106 Rust), clippy clean
 
-## In Review
-- [ ] US-0002 Configure Tauri (runs on Linux; production build and Windows at the checkpoint)
-- [ ] US-0003 Application shell (seen on Linux; Windows look at the checkpoint)
+## In Review (Windows checkpoint)
+- [ ] US-0204 Profile registration UI, US-0205 Launch profile, US-0206 Profiles page
+- [ ] US-0002 Configure Tauri, US-0003 Application shell
 
 ## In Progress
 - [ ] US-0005 Testing infrastructure (browser mode and Playwright still to do; CI not yet run on GitHub)
 
 ## Pending
-- [ ] Sprint 2: Chrome discovery, profile parsing, registration, launching, Profiles page
-- [ ] Sprint 3: workspaces and projects
+- [ ] Sprint 3: workspaces and projects (US-0301 to US-0306b)
 - [ ] US-0004 Reusable UI components (P1)
 - [ ] US-0151 Spike 0 (deferred to the Windows checkpoint, DEC-026)
 
 ## Blockers
 - None. Windows checks and Spike 0 are deferred by decision (DEC-024, DEC-026)
-
-## Decisions
-- Tauri 2, React 19, SQLite via rusqlite, desktop process sole DB writer
-- Manual-first quota; extension gated by Spike 0 (now run at the Windows checkpoint)
-- TypeScript pinned to 6.x (DEC-021); English only (DEC-013)
 ```
 
 ## Planning assumptions

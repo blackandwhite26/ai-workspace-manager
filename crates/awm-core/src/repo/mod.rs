@@ -2,3 +2,4 @@
 //! decide transaction boundaries.
 pub mod providers;
 pub mod settings;
+pub mod workspaces;

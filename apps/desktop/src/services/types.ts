@@ -1,6 +1,26 @@
-import type { AppInfo, Provider, Setting } from '@awm/shared-validation';
+import type {
+  AppInfo,
+  ChromePaths,
+  ChromeProfileEntry,
+  ChromeStatus,
+  Provider,
+  RegisterWorkspaceInput,
+  Setting,
+  UpdateWorkspaceInput,
+  Workspace,
+} from '@awm/shared-validation';
 
-export type { AppInfo, Provider, Setting };
+export type {
+  AppInfo,
+  ChromePaths,
+  ChromeProfileEntry,
+  ChromeStatus,
+  Provider,
+  RegisterWorkspaceInput,
+  Setting,
+  UpdateWorkspaceInput,
+  Workspace,
+};
 
 /** Everything the UI may ask the native side. Components depend on this, never on Tauri directly. */
 export interface Services {
@@ -9,6 +29,18 @@ export interface Services {
   getSetting(key: string): Promise<Setting | null>;
   /** `value` is serialized to JSON. */
   setSetting(key: string, value: unknown): Promise<Setting>;
+
+  /** Chrome location, discovered profiles joined with registered workspaces, and problems. */
+  getChromeStatus(): Promise<ChromeStatus>;
+  getChromePaths(): Promise<ChromePaths>;
+  /** Empty or null values clear the user-chosen path. */
+  setChromePaths(paths: ChromePaths): Promise<void>;
+  /** Opens an existing profile; rejects with a specific code if Chrome or the profile is missing. */
+  launchChromeProfile(profileDirectory: string): Promise<void>;
+
+  listWorkspaces(): Promise<Workspace[]>;
+  registerWorkspace(input: RegisterWorkspaceInput): Promise<Workspace>;
+  updateWorkspace(id: string, input: UpdateWorkspaceInput): Promise<Workspace>;
 }
 
 /** Mirrors the Rust `CommandError`: a stable code plus a message. */

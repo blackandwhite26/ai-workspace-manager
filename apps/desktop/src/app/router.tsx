@@ -1,6 +1,7 @@
 import { Navigate, type RouteObject } from 'react-router';
 import { NotFound, RouteError } from '../components/feedback/RouteError';
 import { AppShell } from '../components/layout/AppShell';
+import { ProfilesPage } from '../features/profiles/ProfilesPage';
 import { PlaceholderPage } from '../features/placeholder/PlaceholderPage';
 import { ALL_NAV_ITEMS } from './nav';
 
@@ -17,7 +18,8 @@ export function createAppRoutes(): RouteObject[] {
             { index: true, element: <Navigate to="/overview" replace /> },
             ...ALL_NAV_ITEMS.map((item): RouteObject => ({
               path: item.path.slice(1),
-              element: <PlaceholderPage item={item} />,
+              element:
+                item.path === '/profiles' ? <ProfilesPage /> : <PlaceholderPage item={item} />,
               handle: { title: item.label },
             })),
             { path: '*', element: <NotFound />, handle: { title: 'Not found' } },
