@@ -1,0 +1,75 @@
+{
+  "_comment": "Contract shared by Rust (crates/awm-core/tests/validation.rs) and TypeScript (packages/shared-validation/tests). Change both implementations together.",
+  "settingKey": {
+    "valid": [
+      "theme",
+      "backup.retention_count",
+      "a",
+      "a1_b.c",
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ],
+    "invalid": [
+      "",
+      "Theme",
+      "1abc",
+      ".x",
+      "_x",
+      "has space",
+      "a-b",
+      "a/b",
+      "é",
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ]
+  },
+  "entityName": {
+    "valid": [
+      {
+        "input": "Folya API",
+        "normalized": "Folya API"
+      },
+      {
+        "input": "  padded  ",
+        "normalized": "padded"
+      },
+      {
+        "input": "x",
+        "normalized": "x"
+      },
+      {
+        "input": " nbsp ",
+        "normalized": "nbsp"
+      },
+      {
+        "input": "﻿bom﻿",
+        "normalized": "bom"
+      },
+      {
+        "input": "日本語 プロジェクト",
+        "normalized": "日本語 プロジェクト"
+      },
+      {
+        "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "normalized": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+        "input": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+        "normalized": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+      }
+    ],
+    "invalid": [
+      "",
+      "   ",
+      "\t",
+      "tab\tinside",
+      "new\nline",
+      "bell\u0007",
+      "del",
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+    ]
+  },
+  "jsonValue": {
+    "valid": ["1", "\"dark\"", "{\"a\":[1,2,3]}", "null", "true"],
+    "invalid": ["", "not json", "{bad", "{'a':1}"]
+  }
+}

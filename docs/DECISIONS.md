@@ -28,6 +28,7 @@ Lightweight ADR log. Add a row (and a short section if needed) whenever a requir
 | DEC-023 | Domain logic and persistence live in a separate crate `crates/awm-core` with no Tauri dependency; `apps/desktop/src-tauri` only wires commands. Keeps tests fast and independent of webkit/WebView2 | Accepted | Sprint 1 |
 | DEC-024 | Windows verification is batched into one checkpoint after Sprint 3 or 4. Until then stories are verified on Linux; platform-independent logic is marked Done, UI and Windows-only behaviour (registry, tray, notifications, shortcuts, Chrome launch) stay In Review until the checkpoint | Accepted | 2026-11-07 |
 | DEC-025 | Sprint cadence confirmed: two weeks, about 35 points per sprint, recalibrate after Sprint 1 | Accepted | Recommended option applied 2026-11-07 |
+| DEC-026 | Spike 0 (US-0151) is deferred to the Windows checkpoint: its experiments need Windows and a real Chrome (registry, named pipes, MV3 lifecycle, SmartScreen). Sprints 2 and 3 do not depend on it. The extension and native-host sprints (7B, 7C) still wait for its result | Accepted | 2026-11-08 |
 | DEC-020 | Sprint plan: 14 sprints with split 4A/4B and 7A/7B/7C; backup moved earlier | Accepted, reviewable | SPRINTS.md |
 
 ## Template

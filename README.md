@@ -36,6 +36,12 @@ pnpm rust:lint      # rustfmt and clippy
 pnpm progress       # regenerate docs/progress.html
 ```
 
+## Development data and logs
+
+- `AWM_SEED_DEV=1` with a debug build fills an empty database with sample data (six workspaces, projects, tasks, sessions). It refuses to touch a database that already has workspaces.
+- `AWM_LOG=debug` raises the log level. Logs rotate (1 MB x 5) in `<app data>/com.aiworkspacemanager.app/logs/awm.log`.
+- Application data lives in the per-user app data directory (on Windows under `%APPDATA%`), never next to the executable.
+
 ## Notes
 
 - TypeScript is pinned to 6.x until typescript-eslint supports 7 (DEC-021).

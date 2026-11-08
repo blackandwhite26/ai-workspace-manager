@@ -22,20 +22,20 @@
     },
     {
       "k": "Tests",
-      "v": "68 passing",
-      "d": "19 TypeScript, 49 Rust (clippy clean)"
+      "v": "112 passing",
+      "d": "45 TypeScript, 67 Rust (clippy clean)"
     },
     {
       "k": "Platform",
       "v": "Linux only",
-      "d": "Windows checkpoint after Sprint 3 or 4"
+      "d": "Windows checkpoint after Sprint 3"
     }
   ],
   "notes": {
     "US-0002": "Runs on Linux (screenshot in docs/screenshots). <b>Production build and Windows</b> at the checkpoint.",
     "US-0003": "Seen in a real window on Linux (dark, light, collapsed). <b>Windows look</b> at the checkpoint.",
     "US-0005": "Vitest, coverage, Rust tests and CI written. Browser mode and Playwright come with more UI; CI not yet run on GitHub.",
-    "US-0106": "27 negative tests; mutation-checked."
+    "US-0151": "Needs Windows and a real Chrome. <b>Deferred to the Windows checkpoint</b> (DEC-026)."
   },
   "history": [
     {
@@ -63,6 +63,11 @@
   ],
   "lockedTitle": "Locked in docs/DECISIONS.md",
   "locked": [
+    {
+      "id": "DEC-026",
+      "t": "Spike 0 runs at the Windows checkpoint",
+      "d": "It needs Windows and real Chrome; Sprints 2 and 3 do not depend on it."
+    },
     {
       "id": "DEC-004",
       "t": "rusqlite for persistence",
@@ -107,34 +112,24 @@
       "id": "DEC-016",
       "t": "Extension ID pinned",
       "d": "bffbefajnnmbfldnpgdndhaalggahalh, provisional until Spike 0."
-    },
-    {
-      "id": "DEC-021",
-      "t": "TypeScript pinned to 6.x",
-      "d": "typescript-eslint does not support 7.0 yet."
     }
   ],
   "blockers": [],
   "next": [
     {
       "who": "me",
-      "t": "Repository and service layers, seed fixtures, structured logging (US-0104, 0105, 0107)",
-      "d": "Finishes Sprint 1."
+      "t": "Sprint 2: Chrome discovery, profile parsing, registration and launching",
+      "d": "Pure Rust with fixture tests; launching tested with a fake process runner; Profiles page."
     },
     {
       "who": "me",
-      "t": "Chrome discovery, profile parsing and launching (Sprint 2)",
-      "d": "Pure Rust with fixture tests; launching tested with a fake runner."
-    },
-    {
-      "who": "me",
-      "t": "Workspaces and projects (Sprint 3), then ask you for the Windows checkpoint",
-      "d": "One Windows run covers everything built so far."
+      "t": "Sprint 3: workspaces and projects, then ask you for the Windows checkpoint",
+      "d": "One Windows run covers everything built so far, plus Spike 0."
     },
     {
       "who": "you",
       "t": "Nothing needed yet",
-      "d": "Windows checkpoint is planned after Sprint 3 or 4."
+      "d": "The Windows checkpoint is planned after Sprint 3."
     }
   ]
 }

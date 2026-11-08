@@ -5,15 +5,16 @@ Live progress tracker plus the sprint plan. Update this file at the end of every
 ## Current sprint
 
 ```md
-Sprint: 0 (closing) and 1 (in progress)
+Sprint: 1 complete; Sprint 0 closing; Sprint 2 next
 Status: In Progress
 Start: 2026-11-06
 
 ## Completed
+- [x] Sprint 1 (Database and core domain): US-0101 to US-0107 all Done (Linux-verified)
 - [x] US-0001 monorepo, US-0010 English only (DEC-013)
-- [x] US-0101 SQLite initialization, US-0102 migration system, US-0103 core entities, US-0106 schema hardening (Linux-verified)
-- [x] Frontend services layer; the running app shows `v0.0.0 · DB v6` (UI reaches Rust and the database)
-- [x] 68 tests passing (19 TypeScript, 49 Rust), clippy clean
+- [x] Layers: repository, service, command, services layer in the UI, typed errors, shared validation contract, logging, dev fixtures
+- [x] Real app run: seeded database and log file verified
+- [x] 112 tests passing (45 TypeScript, 67 Rust), clippy clean
 
 ## In Review
 - [ ] US-0002 Configure Tauri (runs on Linux; production build and Windows at the checkpoint)
@@ -23,15 +24,17 @@ Start: 2026-11-06
 - [ ] US-0005 Testing infrastructure (browser mode and Playwright still to do; CI not yet run on GitHub)
 
 ## Pending
-- [ ] US-0104 Repository and service layers, US-0105 seed fixtures, US-0107 logging
+- [ ] Sprint 2: Chrome discovery, profile parsing, registration, launching, Profiles page
+- [ ] Sprint 3: workspaces and projects
 - [ ] US-0004 Reusable UI components (P1)
+- [ ] US-0151 Spike 0 (deferred to the Windows checkpoint, DEC-026)
 
 ## Blockers
-- None. Windows checks are deferred by decision (DEC-024)
+- None. Windows checks and Spike 0 are deferred by decision (DEC-024, DEC-026)
 
 ## Decisions
 - Tauri 2, React 19, SQLite via rusqlite, desktop process sole DB writer
-- Manual-first quota; extension gated by Spike 0
+- Manual-first quota; extension gated by Spike 0 (now run at the Windows checkpoint)
 - TypeScript pinned to 6.x (DEC-021); English only (DEC-013)
 ```
 

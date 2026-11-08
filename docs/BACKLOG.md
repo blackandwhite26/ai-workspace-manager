@@ -140,18 +140,21 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 **Note:** the migration files are the implementation; keep `DATABASE.md` in sync when adding migrations.
 
 ### US-0104 Repository and service architecture
-`P0 · 5 pts · Deps: 0103 · Status: Backlog`
-- [ ] Repository, domain service, command layers
-- [ ] Shared Zod validation; consistent typed errors
+`P0 · 5 pts · Deps: 0103 · Status: Done`
+- [x] Repository (`repo/`), domain service (`service/`) and command (`src-tauri/commands`) layers, with providers and settings as the first complete slices. Sprint 3 reuses the pattern
+- [x] Shared validation: Rust rules plus a Zod mirror in `packages/shared-validation`, both tested against one fixture file (`fixtures/validation-cases.json`), including NBSP, BOM and emoji
+- [x] Consistent typed errors: `CoreError` with stable codes, to `CommandError`, to `ServiceError`; native responses are validated with Zod at the boundary
+- [x] Time and ids: `Clock` trait (system and fixed) and UUIDv7 `new_id()`
 
-**Tests:** repository integration tests; error mapping tests.
+**Tests:** services, validation contract (Rust and TypeScript), error codes, Tauri service tests with a mocked `invoke`. A test caught a real bug (`setSetting` threw synchronously instead of rejecting).
 
 ### US-0105 Seed and development fixtures
-`P1 · 3 pts · Deps: 0103 · Status: Backlog`
-- [ ] Dev sample data: six workspaces, projects, tasks, sessions
-- [ ] Test cleanup helpers
+`P1 · 3 pts · Deps: 0103 · Status: Done`
+- [x] Dev sample data: six workspaces (one per provider), seven projects, sprints, 35 tasks, finished sessions, one running session and one exhausted quota
+- [x] Enabled only in debug builds with `AWM_SEED_DEV=1`; refuses to run on a database that already has workspaces
+- [x] Test cleanup helper (`clear_all`) that keeps providers, settings and backup history
 
-**Tests:** seeded database passes all constraints.
+**Tests:** seeds under every constraint, refuses to double-seed, cleanup then reseed. Verified in the running app (DB held 6 workspaces, 7 projects, 35 tasks).
 
 ### US-0106 Schema hardening tests — NEW
 `P0 · 5 pts · Deps: 0103 · Status: Done`
@@ -167,15 +170,12 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 **Tests:** 27 tests in `tests/constraints.rs`, each with a negative case. Mutation-checked: removing the running-session index or the same-project foreign key target makes tests fail.
 
 ### US-0107 Structured logging — NEW
-`P0 · 3 pts · Deps: 0002 · Status: Backlog`
-- [ ] Rotating log files; log levels; no secrets or conversation text logged
-- [ ] Log directory location documented
+`P0 · 3 pts · Deps: 0002 · Status: Done`
+- [x] Rotating log files (1 MB each, 5 files); level via `AWM_LOG` (`error`, `warn`, `info` default, `debug`, `trace`)
+- [x] `Redacted<T>` wrapper keeps sensitive values (notes, titles, settings) out of logs; no ANSI codes in files; no telemetry
+- [x] Log location documented: `<app data>/com.aiworkspacemanager.app/logs/awm.log` (Windows: under `%APPDATA%`)
 
-**Tests:** rotation test; redaction test.
-
-**Sprint 1 exit:** all entities persist and load, and every stated invariant is enforced by the database.
-
----
+**Tests:** rotation and retention, rotation resuming from an existing file, redaction never reaches the file. Verified in the running app.
 
 # SPRINT 1.5 — Spike 0 (see `SPIKE-0.md`)
 

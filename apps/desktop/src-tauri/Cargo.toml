@@ -16,6 +16,7 @@ tauri-build = { version = "2", features = [] }
 awm-core = { path = "../../../crates/awm-core" }
 serde = { version = "1", features = ["derive"] }
 tauri = { version = "2", features = [] }
+tracing = "0.1"
 
 [dev-dependencies]
 tempfile = "3"

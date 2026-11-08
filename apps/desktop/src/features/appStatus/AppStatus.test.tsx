@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ServicesProvider } from '../../services/ServicesProvider';
+import { fakeServices } from '../../services/testing';
 import { ServiceError, toServiceError, type Services } from '../../services/types';
 import { AppStatus } from './AppStatus';
 
@@ -14,26 +15,31 @@ function renderWith(services: Services) {
 
 describe('AppStatus', () => {
   it('shows the app and database schema versions', async () => {
-    renderWith({
-      getAppInfo: () =>
-        Promise.resolve({ appVersion: '1.2.3', schemaVersion: 6, databasePath: 'C:/data/awm.db' }),
-    });
+    renderWith(
+      fakeServices({
+        getAppInfo: () =>
+          Promise.resolve({
+            appVersion: '1.2.3',
+            schemaVersion: 6,
+            databasePath: 'C:/data/awm.db',
+          }),
+      }),
+    );
     expect(screen.getByText('Starting…')).toBeInTheDocument();
     expect(await screen.findByText('v1.2.3 · DB v6')).toBeInTheDocument();
   });
 
   it('labels the browser preview when there is no native side', async () => {
-    renderWith({
-      getAppInfo: () =>
-        Promise.resolve({ appVersion: 'browser preview', schemaVersion: 0, databasePath: '' }),
-    });
+    renderWith(fakeServices());
     expect(await screen.findByText('Browser preview')).toBeInTheDocument();
   });
 
   it('shows a stable error code when the database is unavailable', async () => {
-    renderWith({
-      getAppInfo: () => Promise.reject(new ServiceError('schema_too_new', 'update the app')),
-    });
+    renderWith(
+      fakeServices({
+        getAppInfo: () => Promise.reject(new ServiceError('schema_too_new', 'update the app')),
+      }),
+    );
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'Database unavailable (schema_too_new)',
     );

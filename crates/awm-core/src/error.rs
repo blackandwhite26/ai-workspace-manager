@@ -26,6 +26,12 @@ pub enum CoreError {
 
     #[error("pre-migration backup failed: {0}")]
     PreMigrationBackup(String),
+
+    #[error("invalid input: {0}")]
+    Validation(#[from] crate::validation::ValidationError),
+
+    #[error("conflict: {0}")]
+    Conflict(String),
 }
 
 impl CoreError {
@@ -38,6 +44,8 @@ impl CoreError {
             CoreError::SchemaTooNew { .. } => "schema_too_new",
             CoreError::MigrationHistory(_) => "migration_history",
             CoreError::PreMigrationBackup(_) => "pre_migration_backup",
+            CoreError::Validation(_) => "validation",
+            CoreError::Conflict(_) => "conflict",
         }
     }
 }
@@ -62,6 +70,11 @@ mod tests {
             },
             CoreError::MigrationHistory("x".into()),
             CoreError::PreMigrationBackup("x".into()),
+            CoreError::Validation(crate::validation::ValidationError {
+                field: "f",
+                reason: "r",
+            }),
+            CoreError::Conflict("x".into()),
         ];
         let mut codes: Vec<_> = errors.iter().map(CoreError::code).collect();
         codes.sort_unstable();

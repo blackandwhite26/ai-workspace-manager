@@ -1,12 +1,14 @@
-export interface AppInfo {
-  appVersion: string;
-  schemaVersion: number;
-  databasePath: string;
-}
+import type { AppInfo, Provider, Setting } from '@awm/shared-validation';
+
+export type { AppInfo, Provider, Setting };
 
 /** Everything the UI may ask the native side. Components depend on this, never on Tauri directly. */
 export interface Services {
   getAppInfo(): Promise<AppInfo>;
+  listProviders(): Promise<Provider[]>;
+  getSetting(key: string): Promise<Setting | null>;
+  /** `value` is serialized to JSON. */
+  setSetting(key: string, value: unknown): Promise<Setting>;
 }
 
 /** Mirrors the Rust `CommandError`: a stable code plus a message. */
