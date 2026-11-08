@@ -205,7 +205,7 @@ const DATA = {
     "targetDate": "2027-05-14"
   },
   "updated": "2026-11-08",
-  "head": "3899fba",
+  "head": "de02cd6",
   "labels": {
     "you": "you",
     "me": "Claude"
@@ -238,8 +238,8 @@ const DATA = {
     },
     {
       "k": "Tests",
-      "v": "112 passing",
-      "d": "45 TypeScript, 67 Rust (clippy clean)"
+      "v": "167 passing",
+      "d": "61 TypeScript, 106 Rust (clippy clean)"
     },
     {
       "k": "Platform",
@@ -254,15 +254,15 @@ const DATA = {
   "metrics": [
     {
       "k": "commits",
-      "v": 11
+      "v": 13
     },
     {
       "k": "stories done",
-      "v": "9/84"
+      "v": "12/84"
     },
     {
       "k": "points",
-      "v": "41/427"
+      "v": "57/427"
     }
   ],
   "sprints": [
@@ -389,38 +389,41 @@ const DATA = {
         {
           "id": "US-0201",
           "t": "Detect Chrome installation",
-          "s": "open",
+          "s": "done",
           "pts": 3
         },
         {
           "id": "US-0202",
           "t": "Discover user data directory",
-          "s": "open",
+          "s": "done",
           "pts": 5
         },
         {
           "id": "US-0203",
           "t": "Parse Chrome profiles",
-          "s": "open",
+          "s": "done",
           "pts": 8
         },
         {
           "id": "US-0204",
           "t": "Profile registration UI",
-          "s": "open",
-          "pts": 5
+          "s": "review",
+          "pts": 5,
+          "note": "Works in the running app (register, edit, validation). <b>Windows look</b> at the checkpoint."
         },
         {
           "id": "US-0205",
           "t": "Launch profile",
-          "s": "open",
-          "pts": 5
+          "s": "review",
+          "pts": 5,
+          "note": "Real spawn verified against a fake chrome.exe. <b>Real Chrome</b> (already running, logins) at the checkpoint."
         },
         {
           "id": "US-0206",
           "t": "Profiles page",
-          "s": "open",
-          "pts": 5
+          "s": "review",
+          "pts": 5,
+          "note": "Seen in the running app. Columns for project, quota, session and last used arrive with those features."
         }
       ],
       "start": "2026-12-14",
@@ -914,6 +917,11 @@ const DATA = {
   "lockedTitle": "Locked in docs/DECISIONS.md",
   "locked": [
     {
+      "id": "DEC-027",
+      "t": "No Chrome registry lookup",
+      "d": "Three default paths plus a custom path are enough."
+    },
+    {
       "id": "DEC-026",
       "t": "Spike 0 runs at the Windows checkpoint",
       "d": "It needs Windows and real Chrome; Sprints 2 and 3 do not depend on it."
@@ -957,24 +965,19 @@ const DATA = {
       "id": "DEC-007",
       "t": "Project switch and archive blocked during a session",
       "d": "Enforced by database triggers."
-    },
-    {
-      "id": "DEC-016",
-      "t": "Extension ID pinned",
-      "d": "bffbefajnnmbfldnpgdndhaalggahalh, provisional until Spike 0."
     }
   ],
   "blockers": [],
   "next": [
     {
       "who": "me",
-      "t": "Sprint 2: Chrome discovery, profile parsing, registration and launching",
-      "d": "Pure Rust with fixture tests; launching tested with a fake process runner; Profiles page."
+      "t": "Sprint 3: workspace management, project CRUD, active project, project overview, notes",
+      "d": "Reuses the repository, service and command pattern."
     },
     {
       "who": "me",
-      "t": "Sprint 3: workspaces and projects, then ask you for the Windows checkpoint",
-      "d": "One Windows run covers everything built so far, plus Spike 0."
+      "t": "Then ask you for the Windows checkpoint",
+      "d": "One Windows run covers Sprints 0 to 3, plus Spike 0."
     },
     {
       "who": "you",
