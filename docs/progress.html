@@ -205,7 +205,7 @@ const DATA = {
     "targetDate": "2027-05-14"
   },
   "updated": "2026-11-08",
-  "head": "4a245f9",
+  "head": "3899fba",
   "labels": {
     "you": "you",
     "me": "Claude"
@@ -238,13 +238,13 @@ const DATA = {
     },
     {
       "k": "Tests",
-      "v": "68 passing",
-      "d": "19 TypeScript, 49 Rust (clippy clean)"
+      "v": "112 passing",
+      "d": "45 TypeScript, 67 Rust (clippy clean)"
     },
     {
       "k": "Platform",
       "v": "Linux only",
-      "d": "Windows checkpoint after Sprint 3 or 4"
+      "d": "Windows checkpoint after Sprint 3"
     }
   ],
   "sources": [
@@ -254,15 +254,15 @@ const DATA = {
   "metrics": [
     {
       "k": "commits",
-      "v": 9
+      "v": 11
     },
     {
       "k": "stories done",
-      "v": "6/84"
+      "v": "9/84"
     },
     {
       "k": "points",
-      "v": "30/427"
+      "v": "41/427"
     }
   ],
   "sprints": [
@@ -340,26 +340,25 @@ const DATA = {
         {
           "id": "US-0104",
           "t": "Repository and service architecture",
-          "s": "open",
+          "s": "done",
           "pts": 5
         },
         {
           "id": "US-0105",
           "t": "Seed and development fixtures",
-          "s": "open",
+          "s": "done",
           "pts": 3
         },
         {
           "id": "US-0106",
           "t": "Schema hardening tests",
           "s": "done",
-          "pts": 5,
-          "note": "27 negative tests; mutation-checked."
+          "pts": 5
         },
         {
           "id": "US-0107",
           "t": "Structured logging",
-          "s": "open",
+          "s": "done",
           "pts": 3
         }
       ],
@@ -375,7 +374,8 @@ const DATA = {
           "id": "US-0151",
           "t": "Native Messaging and extension spike",
           "s": "open",
-          "pts": 8
+          "pts": 8,
+          "note": "Needs Windows and a real Chrome. <b>Deferred to the Windows checkpoint</b> (DEC-026)."
         }
       ],
       "start": "2026-12-07",
@@ -914,6 +914,11 @@ const DATA = {
   "lockedTitle": "Locked in docs/DECISIONS.md",
   "locked": [
     {
+      "id": "DEC-026",
+      "t": "Spike 0 runs at the Windows checkpoint",
+      "d": "It needs Windows and real Chrome; Sprints 2 and 3 do not depend on it."
+    },
+    {
       "id": "DEC-004",
       "t": "rusqlite for persistence",
       "d": "Bundled SQLite, Online Backup API, simplest migrations."
@@ -957,34 +962,24 @@ const DATA = {
       "id": "DEC-016",
       "t": "Extension ID pinned",
       "d": "bffbefajnnmbfldnpgdndhaalggahalh, provisional until Spike 0."
-    },
-    {
-      "id": "DEC-021",
-      "t": "TypeScript pinned to 6.x",
-      "d": "typescript-eslint does not support 7.0 yet."
     }
   ],
   "blockers": [],
   "next": [
     {
       "who": "me",
-      "t": "Repository and service layers, seed fixtures, structured logging (US-0104, 0105, 0107)",
-      "d": "Finishes Sprint 1."
+      "t": "Sprint 2: Chrome discovery, profile parsing, registration and launching",
+      "d": "Pure Rust with fixture tests; launching tested with a fake process runner; Profiles page."
     },
     {
       "who": "me",
-      "t": "Chrome discovery, profile parsing and launching (Sprint 2)",
-      "d": "Pure Rust with fixture tests; launching tested with a fake runner."
-    },
-    {
-      "who": "me",
-      "t": "Workspaces and projects (Sprint 3), then ask you for the Windows checkpoint",
-      "d": "One Windows run covers everything built so far."
+      "t": "Sprint 3: workspaces and projects, then ask you for the Windows checkpoint",
+      "d": "One Windows run covers everything built so far, plus Spike 0."
     },
     {
       "who": "you",
       "t": "Nothing needed yet",
-      "d": "Windows checkpoint is planned after Sprint 3 or 4."
+      "d": "The Windows checkpoint is planned after Sprint 3."
     }
   ]
 }
