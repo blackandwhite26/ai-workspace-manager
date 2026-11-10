@@ -250,51 +250,55 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 # SPRINT 3 — Workspaces and projects
 
 ### US-0301 Workspace management
-`P0 · 5 pts · Deps: 0204 · Status: Backlog`
-- [ ] List, detail, edit, provider assignment, enable/disable, deletion safeguards
+`P0 · 5 pts · Deps: 0204 · Status: In Progress`
+- [x] Workspace list and edit (name, provider, account label) from the Profiles page; provider assignment editable
+- [x] Enable/disable (`set_workspace_enabled`; sessions honor it in Sprint 5)
+- [x] Deletion safeguards: workspaces are archived, never deleted; refused during a running session; frees the Chrome profile; projects and history stay
+- [x] Workspace detail data (`get_workspace_detail`: project count, active project, running-session flag)
+- [ ] Workspace detail page (UI) and enable/archive controls
 
-**Tests:** service and component tests.
+**Tests:** `tests/workspace_management.rs`, `tests/workspaces_chrome.rs`.
 
 ### US-0302 Project CRUD
-`P0 · 8 pts · Deps: 0301 · Status: Backlog`
-- [ ] Create, edit, archive, restore, soft delete with confirmation, search, validation
+`P0 · 8 pts · Deps: 0301 · Status: In Review`
+- [x] Create (first project of a workspace becomes active), edit, archive, restore, soft delete with a confirmation dialog, search, status filter, status change from the row
+- [x] Validation with the shared rules (name, description, priority, phase, real calendar dates, target not before start); names unique per workspace ignoring case and deleted projects
+- [x] Typed errors shown as plain sentences; archiving or deleting during a session is refused by a database trigger and surfaced in the UI (verified in the running app)
 
-**Tests:** integration tests; archive-blocked-while-running test lands with Sprint 5.
+**Tests:** 19 core service tests, 13 Projects page tests, shared date contract. **Open before Done:** Windows look.
 
 ### US-0303 Multiple projects per workspace
-`P0 · 5 pts · Deps: 0302 · Status: Backlog`
-- [ ] Workspace project list, independent data, filtering, history
-
-**Tests:** isolation tests across two workspaces.
+`P0 · 5 pts · Deps: 0302 · Status: In Progress`
+- [x] Projects grouped by workspace; independent data per workspace; workspace and status filters
+- [x] Project history: every change is recorded in the activity log (`get_project_history`)
+- [ ] Project history shown in the UI (arrives with the project detail page)
 
 ### US-0304 Active project selection
-`P0 · 5 pts · Deps: 0303, 0106 · Status: Backlog`
-- [ ] Select active project; one per workspace enforced; persisted; restored on restart; safe switch
+`P0 · 5 pts · Deps: 0303, 0106 · Status: In Review`
+- [x] Select the active project ("Set active"); one per workspace enforced by the database; persisted and restored on restart (tested by reopening the store)
+- [x] Archived projects cannot be activated; projects of other workspaces rejected; clearing supported
+- [x] Safe switch: refused while a session runs, with a readable message (verified in the running app against the seeded running session)
 
-**Tests:** persistence and restart test.
+**Tests:** core service tests plus UI tests. **Open before Done:** Windows look.
 
 ### US-0305 Project overview
-`P0 · 5 pts · Deps: 0304 · Status: Backlog`
-- [ ] Status, phase, current sprint (derived), task statistics, next action, repository placeholder
+`P0 · 5 pts · Deps: 0304 · Status: In Progress`
+- [x] Data: status, phase, active flag, active sprint with completion % (0 for an empty sprint), task statistics, next action and last session (duration derived from stored instants), repository path (`get_project_overview`)
+- [ ] Overview page (UI)
 
-**Tests:** component tests with empty and populated data.
+**Tests:** overview tests including the empty project and a running session.
 
 ### US-0306 Project notes
-`P1 · 3 pts · Deps: 0302 · Status: Backlog`
-- [ ] Create and edit notes by kind; Markdown rendered through a sanitizer; last-updated shown
-
-**Tests:** XSS sanitizer tests.
+`P1 · 3 pts · Deps: 0302 · Status: In Progress`
+- [x] Create, edit, delete notes by kind (note, decision, blocker, handoff, quick); newest edited first; Markdown stored exactly as written
+- [ ] Notes UI with Markdown rendered through a sanitizing renderer, and last-updated shown
 
 ### US-0306b Copy handoff context — NEW
-`P1 · 2 pts · Deps: 0305, 0306 · Status: Backlog`
-- [ ] Button copies templated text: project, phase, sprint, last session next action, open tasks, recent commits when linked
-- [ ] No AI, no network
+`P1 · 2 pts · Deps: 0305, 0306 · Status: In Progress`
+- [x] Templated text: project, workspace and provider, status, phase, sprint, last session, next action, open tasks (max 15), blockers, decisions, latest handoff note; capped lengths; plain notes excluded; no AI, no network
+- [ ] "Copy handoff context" button
 
-**Tests:** template snapshot tests.
-
-**Sprint 3 exit:** each workspace manages several independent projects.
-
----
+**Tests:** exact-text test (reviewed by hand), capping and empty-project tests.
 
 # SPRINT 4A — Planning core
 

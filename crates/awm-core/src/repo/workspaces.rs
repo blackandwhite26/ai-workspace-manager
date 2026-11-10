@@ -104,3 +104,31 @@ pub fn update(
         params![id, name, provider_id, account_label, now],
     )?)
 }
+
+pub fn set_enabled(conn: &Connection, id: &str, enabled: bool, now: &str) -> CoreResult<usize> {
+    Ok(conn.execute(
+        "UPDATE ai_workspaces SET is_enabled = ?2, updated_at = ?3 WHERE id = ?1 AND archived_at IS NULL",
+        params![id, enabled, now],
+    )?)
+}
+
+pub fn archive(conn: &Connection, id: &str, now: &str) -> CoreResult<usize> {
+    Ok(conn.execute("UPDATE ai_workspaces SET archived_at = ?2, updated_at = ?2 WHERE id = ?1 AND archived_at IS NULL", params![id, now])?)
+}
+
+pub fn has_running_session(conn: &Connection, id: &str) -> CoreResult<bool> {
+    let n: i64 = conn.query_row(
+        "SELECT COUNT(*) FROM work_sessions WHERE workspace_id = ?1 AND status = 'running'",
+        [id],
+        |r| r.get(0),
+    )?;
+    Ok(n > 0)
+}
+
+pub fn count_projects(conn: &Connection, id: &str) -> CoreResult<i64> {
+    Ok(conn.query_row(
+        "SELECT COUNT(*) FROM projects WHERE workspace_id = ?1 AND deleted_at IS NULL",
+        [id],
+        |r| r.get(0),
+    )?)
+}

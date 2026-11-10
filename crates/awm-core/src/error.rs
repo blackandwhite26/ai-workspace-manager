@@ -6,7 +6,7 @@ pub type CoreResult<T> = Result<T, CoreError>;
 #[derive(Debug, Error)]
 pub enum CoreError {
     #[error("database error: {0}")]
-    Database(#[from] rusqlite::Error),
+    Database(rusqlite::Error),
 
     #[error("io error: {0}")]
     Io(#[from] std::io::Error),
@@ -30,7 +30,7 @@ pub enum CoreError {
     #[error("invalid input: {0}")]
     Validation(#[from] crate::validation::ValidationError),
 
-    #[error("conflict: {0}")]
+    #[error("{0}")]
     Conflict(String),
 
     #[error("not found: {0}")]
@@ -38,6 +38,51 @@ pub enum CoreError {
 
     #[error("{0}")]
     Chrome(#[from] crate::chrome::ChromeError),
+}
+
+const SQLITE_CONSTRAINT_FOREIGNKEY: i32 = 787;
+const SQLITE_CONSTRAINT_PRIMARYKEY: i32 = 1555;
+const SQLITE_CONSTRAINT_TRIGGER: i32 = 1811;
+const SQLITE_CONSTRAINT_UNIQUE: i32 = 2067;
+
+/// Rules enforced by the database (triggers, unique indexes, foreign keys) become `Conflict`
+/// with a readable message instead of leaking raw SQL errors to the UI.
+impl From<rusqlite::Error> for CoreError {
+    fn from(e: rusqlite::Error) -> Self {
+        if let rusqlite::Error::SqliteFailure(err, message) = &e {
+            match err.extended_code {
+                SQLITE_CONSTRAINT_TRIGGER => {
+                    let text = message
+                        .clone()
+                        .unwrap_or_else(|| "a rule of the database prevented this change".into());
+                    return CoreError::Conflict(sentence(&text));
+                }
+                SQLITE_CONSTRAINT_UNIQUE | SQLITE_CONSTRAINT_PRIMARYKEY => {
+                    return CoreError::Conflict(
+                        "an item with the same unique value already exists".into(),
+                    )
+                }
+                SQLITE_CONSTRAINT_FOREIGNKEY => {
+                    return CoreError::Conflict("related records prevent this change".into())
+                }
+                _ => {}
+            }
+        }
+        CoreError::Database(e)
+    }
+}
+
+/// Rules written as lowercase fragments in triggers become sentences for people.
+fn sentence(text: &str) -> String {
+    let mut chars = text.chars();
+    match chars.next() {
+        Some(first) => {
+            let rest: String = chars.collect();
+            let end = if rest.ends_with('.') { "" } else { "." };
+            format!("{}{rest}{end}", first.to_uppercase())
+        }
+        None => String::new(),
+    }
 }
 
 impl CoreError {
@@ -61,6 +106,20 @@ impl CoreError {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn conflicts_display_as_plain_sentences() {
+        assert_eq!(
+            CoreError::Conflict("Stop the session.".into()).to_string(),
+            "Stop the session."
+        );
+        assert_eq!(
+            sentence("stop the running session before switching project"),
+            "Stop the running session before switching project."
+        );
+        assert_eq!(sentence("Already a sentence."), "Already a sentence.");
+        assert_eq!(sentence(""), "");
+    }
 
     #[test]
     fn every_variant_has_a_distinct_stable_code() {

@@ -1,10 +1,21 @@
 import { invoke } from '@tauri-apps/api/core';
 import {
+  activeProjectSchema,
+  activityEventSchema,
   appInfoSchema,
   chromePathsSchema,
   chromeProfileDirectorySchema,
   chromeStatusSchema,
+  createProjectInputSchema,
   jsonValueSchema,
+  noteInputSchema,
+  noteSchema,
+  projectListItemSchema,
+  projectOverviewSchema,
+  projectSchema,
+  projectStatusSchema,
+  updateProjectInputSchema,
+  workspaceDetailSchema,
   providerSchema,
   registerWorkspaceInputSchema,
   settingKeySchema,
@@ -91,6 +102,51 @@ export function createTauriServices(): Services {
         id,
         input: { ...input, name: checked.name },
       });
+    },
+    getWorkspaceDetail: (id) => call('get_workspace_detail', workspaceDetailSchema, { id }),
+    setWorkspaceEnabled: (id, enabled) =>
+      call('set_workspace_enabled', workspaceSchema, { id, enabled }),
+    archiveWorkspace: async (id) => {
+      await call('archive_workspace', z.null(), { id });
+    },
+
+    listProjects: (filter) =>
+      call('list_projects', projectListItemSchema.array(), { filter: filter ?? null }),
+    getProject: (id) => call('get_project', projectSchema, { id }),
+    createProject: async (input) => {
+      const checked = parseInput(createProjectInputSchema, input, 'project');
+      return call('create_project', projectSchema, { input: { ...input, name: checked.name } });
+    },
+    updateProject: async (id, input) => {
+      const checked = parseInput(updateProjectInputSchema, input, 'project');
+      return call('update_project', projectSchema, { id, input: { ...input, name: checked.name } });
+    },
+    setProjectStatus: async (id, status) => {
+      parseInput(projectStatusSchema, status, 'status');
+      return call('set_project_status', projectSchema, { id, status });
+    },
+    restoreProject: (id) => call('restore_project', projectSchema, { id }),
+    deleteProject: async (id) => {
+      await call('delete_project', z.null(), { id });
+    },
+    setActiveProject: (workspaceId, projectId) =>
+      call('set_active_project', activeProjectSchema, { workspaceId, projectId }),
+    getProjectOverview: (id) => call('get_project_overview', projectOverviewSchema, { id }),
+    getProjectHistory: (id, limit) =>
+      call('get_project_history', activityEventSchema.array(), { id, limit: limit ?? null }),
+    getHandoffContext: (projectId) => call('get_handoff_context', z.string(), { projectId }),
+
+    listNotes: (projectId) => call('list_notes', noteSchema.array(), { projectId }),
+    createNote: async (projectId, input) => {
+      parseInput(noteInputSchema, input, 'note');
+      return call('create_note', noteSchema, { projectId, input });
+    },
+    updateNote: async (id, input) => {
+      parseInput(noteInputSchema, input, 'note');
+      return call('update_note', noteSchema, { id, input });
+    },
+    deleteNote: async (id) => {
+      await call('delete_note', z.null(), { id });
     },
   };
 }

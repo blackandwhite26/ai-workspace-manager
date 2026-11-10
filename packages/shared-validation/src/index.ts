@@ -148,3 +148,196 @@ export const chromeStatusSchema = z.object({
   warnings: z.array(z.string()),
 });
 export type ChromeStatus = z.infer<typeof chromeStatusSchema>;
+
+// ---------- projects, notes, overview (Sprint 3) ----------
+
+export const projectStatusSchema = z.enum(['active', 'paused', 'completed', 'archived']);
+export const prioritySchema = z.enum(['low', 'medium', 'high', 'urgent']);
+export const phaseSchema = z.enum([
+  'planning',
+  'research',
+  'architecture',
+  'development',
+  'testing',
+  'bug_fixing',
+  'code_review',
+  'deployment',
+  'maintenance',
+  'completed',
+]);
+export const noteKindSchema = z.enum(['note', 'decision', 'blocker', 'handoff', 'quick']);
+export type ProjectStatus = z.infer<typeof projectStatusSchema>;
+export type Priority = z.infer<typeof prioritySchema>;
+export type Phase = z.infer<typeof phaseSchema>;
+export type NoteKind = z.infer<typeof noteKindSchema>;
+
+export const PROJECT_STATUSES = projectStatusSchema.options;
+export const PRIORITIES = prioritySchema.options;
+export const PHASES = phaseSchema.options;
+export const NOTE_KINDS = noteKindSchema.options;
+
+export const MAX_DESCRIPTION_CHARS = 2000;
+export const MAX_NOTE_CHARS = 20_000;
+
+/** `YYYY-MM-DD`, a real calendar date, years 1000 to 9999. Mirrors validation::date_only. */
+export const dateOnlySchema = z
+  .string()
+  .regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/, 'Use the format YYYY-MM-DD')
+  .refine((s) => {
+    const [y, m, d] = s.split('-').map(Number) as [number, number, number];
+    if (y < 1000) return false;
+    const date = new Date(Date.UTC(y, m - 1, d));
+    return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
+  }, 'Not a valid calendar date');
+
+/** A date field that may be left empty. */
+export const optionalDateSchema = z
+  .union([z.literal(''), dateOnlySchema])
+  .nullable()
+  .optional();
+
+// eslint-disable-next-line no-control-regex
+const NON_TEXT_CONTROLS = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/;
+
+export const descriptionSchema = z
+  .string()
+  .refine((s) => [...s.trim()].length <= MAX_DESCRIPTION_CHARS, 'Description is too long')
+  .refine((s) => !NON_TEXT_CONTROLS.test(s), 'Description must not contain control characters')
+  .nullable()
+  .optional();
+
+export const noteBodySchema = z
+  .string()
+  .refine((s) => s.trim().length > 0, 'Note must not be empty')
+  .refine((s) => [...s].length <= MAX_NOTE_CHARS, 'Note is too long')
+  .refine((s) => !NON_TEXT_CONTROLS.test(s), 'Note must not contain control characters');
+
+export const projectSchema = z.object({
+  id: z.string(),
+  workspaceId: z.string(),
+  name: z.string(),
+  description: z.string().nullable(),
+  status: projectStatusSchema,
+  priority: prioritySchema,
+  currentPhase: phaseSchema.nullable(),
+  startedOn: z.string().nullable(),
+  targetOn: z.string().nullable(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+export type Project = z.infer<typeof projectSchema>;
+
+export const projectListItemSchema = projectSchema.extend({
+  workspaceName: z.string(),
+  providerId: z.string(),
+  isActive: z.boolean(),
+  openTasks: z.number().int().nonnegative(),
+});
+export type ProjectListItem = z.infer<typeof projectListItemSchema>;
+
+export const projectFilterSchema = z.object({
+  workspaceId: z.string().optional(),
+  status: projectStatusSchema.optional(),
+  search: z.string().optional(),
+});
+export type ProjectFilter = z.infer<typeof projectFilterSchema>;
+
+const projectFieldsInput = {
+  description: descriptionSchema,
+  currentPhase: phaseSchema.nullable().optional(),
+  startedOn: optionalDateSchema,
+  targetOn: optionalDateSchema,
+};
+
+export const createProjectInputSchema = z.object({
+  workspaceId: z.string().min(1),
+  name: entityNameSchema,
+  priority: prioritySchema.optional(),
+  ...projectFieldsInput,
+});
+export type CreateProjectInput = z.input<typeof createProjectInputSchema>;
+
+export const updateProjectInputSchema = z.object({
+  name: entityNameSchema,
+  priority: prioritySchema,
+  ...projectFieldsInput,
+});
+export type UpdateProjectInput = z.input<typeof updateProjectInputSchema>;
+
+export const activeProjectSchema = z.object({
+  workspaceId: z.string(),
+  activeProjectId: z.string().nullable(),
+});
+export type ActiveProject = z.infer<typeof activeProjectSchema>;
+
+export const noteSchema = z.object({
+  id: z.string(),
+  projectId: z.string(),
+  kind: noteKindSchema,
+  bodyMd: z.string(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+export type Note = z.infer<typeof noteSchema>;
+
+export const noteInputSchema = z.object({ kind: noteKindSchema, bodyMd: noteBodySchema });
+export type NoteInput = z.input<typeof noteInputSchema>;
+
+export const activityEventSchema = z.object({
+  id: z.string(),
+  workspaceId: z.string().nullable(),
+  projectId: z.string().nullable(),
+  entityType: z.string(),
+  entityId: z.string().nullable(),
+  eventType: z.string(),
+  payloadJson: z.string().nullable(),
+  occurredAt: z.string(),
+});
+export type ActivityEvent = z.infer<typeof activityEventSchema>;
+
+export const projectOverviewSchema = z.object({
+  project: projectSchema,
+  workspace: z.object({ id: z.string(), name: z.string(), providerId: z.string() }),
+  isActive: z.boolean(),
+  sprint: z
+    .object({
+      id: z.string(),
+      number: z.number().int(),
+      name: z.string(),
+      goal: z.string().nullable(),
+      startOn: z.string().nullable(),
+      endOn: z.string().nullable(),
+      totalTasks: z.number().int(),
+      doneTasks: z.number().int(),
+      completionPercent: z.number().int().min(0).max(100),
+    })
+    .nullable(),
+  tasks: z.object({
+    todo: z.number().int(),
+    inProgress: z.number().int(),
+    blocked: z.number().int(),
+    done: z.number().int(),
+    total: z.number().int(),
+    open: z.number().int(),
+  }),
+  nextAction: z.string().nullable(),
+  lastSession: z
+    .object({
+      startedAt: z.string(),
+      endedAt: z.string(),
+      summary: z.string().nullable(),
+      nextAction: z.string().nullable(),
+      durationSeconds: z.number().int().nonnegative(),
+    })
+    .nullable(),
+  repositoryPath: z.string().nullable(),
+});
+export type ProjectOverview = z.infer<typeof projectOverviewSchema>;
+
+export const workspaceDetailSchema = z.object({
+  workspace: workspaceSchema,
+  activeProjectId: z.string().nullable(),
+  projectCount: z.number().int().nonnegative(),
+  hasRunningSession: z.boolean(),
+});
+export type WorkspaceDetail = z.infer<typeof workspaceDetailSchema>;

@@ -2,6 +2,11 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   chromeProfileDirectorySchema,
+  createProjectInputSchema,
+  dateOnlySchema,
+  noteBodySchema,
+  noteInputSchema,
+  projectOverviewSchema,
   chromeStatusSchema,
   entityNameSchema,
   jsonValueSchema,
@@ -15,6 +20,7 @@ interface Cases {
   entityName: { valid: { input: string; normalized: string }[]; invalid: string[] };
   jsonValue: { valid: string[]; invalid: string[] };
   chromeProfileDirectory: { valid: string[]; invalid: string[] };
+  dateOnly: { valid: string[]; invalid: string[] };
 }
 
 const cases = JSON.parse(
@@ -48,6 +54,76 @@ describe('shared contract (same cases as the Rust tests)', () => {
     for (const v of cases.jsonValue.invalid)
       expect(jsonValueSchema.safeParse(v).success, v).toBe(false);
     expect(jsonValueSchema.safeParse(`"${'x'.repeat(64 * 1024)}"`).success).toBe(false);
+  });
+});
+
+describe('date contract and project inputs', () => {
+  it('matches the Rust date rule on every shared case', () => {
+    for (const v of cases.dateOnly.valid)
+      expect(dateOnlySchema.safeParse(v).success, JSON.stringify(v)).toBe(true);
+    for (const v of cases.dateOnly.invalid)
+      expect(dateOnlySchema.safeParse(v).success, JSON.stringify(v)).toBe(false);
+  });
+
+  it('accepts empty optional dates and rejects bad enums', () => {
+    const base = { workspaceId: 'w', name: ' Alpha ' };
+    const ok = createProjectInputSchema.safeParse({
+      ...base,
+      startedOn: '',
+      targetOn: null,
+      priority: 'high',
+      currentPhase: 'bug_fixing',
+    });
+    expect(ok.success).toBe(true);
+    expect(ok.data?.name).toBe('Alpha');
+    expect(createProjectInputSchema.safeParse({ ...base, priority: 'asap' }).success).toBe(false);
+    expect(createProjectInputSchema.safeParse({ ...base, currentPhase: 'coding' }).success).toBe(
+      false,
+    );
+    expect(createProjectInputSchema.safeParse({ ...base, startedOn: '2026-02-30' }).success).toBe(
+      false,
+    );
+    expect(
+      createProjectInputSchema.safeParse({ ...base, description: 'x'.repeat(2001) }).success,
+    ).toBe(false);
+  });
+
+  it('validates notes like the core does', () => {
+    expect(noteBodySchema.safeParse('# Title\n\n- item\ttabbed').success).toBe(true);
+    for (const bad of ['', '  \n ', 'bell\u0007', 'x'.repeat(20_001)])
+      expect(noteBodySchema.safeParse(bad).success, JSON.stringify(bad)).toBe(false);
+    expect(noteInputSchema.safeParse({ kind: 'memo', bodyMd: 'x' }).success).toBe(false);
+  });
+
+  it('accepts a project overview as the Rust side serializes it, with nulls', () => {
+    const project = {
+      id: 'p',
+      workspaceId: 'w',
+      name: 'A',
+      description: null,
+      status: 'active',
+      priority: 'medium',
+      currentPhase: 'planning',
+      startedOn: null,
+      targetOn: null,
+      createdAt: 'x',
+      updatedAt: 'x',
+    };
+    const overview = {
+      project,
+      workspace: { id: 'w', name: 'W', providerId: 'claude' },
+      isActive: true,
+      sprint: null,
+      tasks: { todo: 0, inProgress: 0, blocked: 0, done: 0, total: 0, open: 0 },
+      nextAction: null,
+      lastSession: null,
+      repositoryPath: null,
+    };
+    expect(projectOverviewSchema.safeParse(overview).success).toBe(true);
+    expect(
+      projectOverviewSchema.safeParse({ ...overview, project: { ...project, status: 'done' } })
+        .success,
+    ).toBe(false);
   });
 });
 

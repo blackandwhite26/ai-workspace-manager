@@ -101,3 +101,30 @@ fn cleanup_empties_workspace_data_but_keeps_providers_and_allows_reseeding() {
     assert_eq!(count(&store, "SELECT COUNT(*) FROM providers"), 7);
     seed_dev(&store, &FixedClock(NOW)).unwrap();
 }
+
+#[test]
+fn seeded_projects_have_working_overviews_and_handoff_text() {
+    use awm_core::repo::projects::ProjectFilter;
+    use awm_core::service::{handoff, projects};
+    let dir = tempfile::tempdir().unwrap();
+    let store = Store::open(dir.path()).unwrap();
+    seed_dev(&store, &FixedClock(NOW)).unwrap();
+
+    let list = projects::list(&store, &ProjectFilter::default()).unwrap();
+    assert_eq!(list.len(), 7);
+    let first = list
+        .iter()
+        .find(|p| p.is_active && p.workspace_name.starts_with("Claude"))
+        .unwrap();
+    assert_eq!(first.open_tasks, 3);
+
+    let o = projects::overview(&store, &first.project.id).unwrap();
+    assert_eq!((o.tasks.total, o.tasks.done, o.tasks.open), (5, 2, 3));
+    assert_eq!(o.sprint.as_ref().map(|s| s.completion_percent), Some(40));
+    assert_eq!(o.next_action.as_deref(), Some("Implement the core flow"));
+    let text = handoff::handoff_context(&store, &first.project.id).unwrap();
+    assert!(
+        text.contains("Sprint 1 (2/5 tasks done, 40%)")
+            && text.contains("[in progress] (urgent) Implement the core flow")
+    );
+}

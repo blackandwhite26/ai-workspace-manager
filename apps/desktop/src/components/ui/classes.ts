@@ -5,5 +5,8 @@ export const buttonClass =
 export const primaryButtonClass =
   'inline-flex items-center justify-center gap-2 rounded-md bg-accent px-3 py-1.5 font-medium text-accent-fg hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50';
 
-export const inputClass =
-  'w-full rounded-md border border-line bg-bg px-2.5 py-1.5 text-fg placeholder:text-muted';
+/** Field styling without a width, for compact controls such as a select inside a row of buttons. */
+export const controlClass =
+  'rounded-md border border-line bg-bg px-2.5 py-1.5 text-fg placeholder:text-muted';
+
+export const inputClass = `w-full ${controlClass}`;

@@ -83,3 +83,17 @@ fn chrome_profile_directories_follow_the_shared_contract() {
         );
     }
 }
+
+#[test]
+fn dates_follow_the_shared_contract() {
+    let c = &cases()["dateOnly"];
+    for v in strings(&c["valid"]) {
+        assert!(validation::date_only(&v).is_ok(), "{v:?} should be valid");
+    }
+    for v in strings(&c["invalid"]) {
+        assert!(
+            validation::date_only(&v).is_err(),
+            "{v:?} should be invalid"
+        );
+    }
+}

@@ -5,27 +5,26 @@ Live progress tracker plus the sprint plan. Update this file at the end of every
 ## Current sprint
 
 ```md
-Sprint: 2 (Chrome) in review; Sprint 3 next
+Sprint: 3 (Workspaces and projects), backend complete, UI half done
 Status: In Progress
 Start: 2026-11-06
 
 ## Completed
-- [x] Sprint 1 (Database and core domain): US-0101 to US-0107
-- [x] Sprint 2 logic: US-0201 Chrome detection, US-0202 user data directory, US-0203 profile parsing (Done)
-- [x] Real-app checks: profiles discovered from a fake Chrome install, joined with workspaces, a missing profile blocked, launch arguments verified
-- [x] 167 tests passing (61 TypeScript, 106 Rust), clippy clean
+- [x] Sprints 1 and 2 logic (see earlier); Sprint 3 backend: projects, active project, workspace management, overview, notes, handoff, activity history
+- [x] Projects page (create, edit, archive, restore, delete with confirmation, set active, filters) verified in the running app
+- [x] 218 tests passing (78 TypeScript, 140 Rust), clippy clean
 
 ## In Review (Windows checkpoint)
-- [ ] US-0204 Profile registration UI, US-0205 Launch profile, US-0206 Profiles page
-- [ ] US-0002 Configure Tauri, US-0003 Application shell
+- [ ] US-0302 Project CRUD, US-0304 Active project selection
+- [ ] US-0204, US-0205, US-0206 (Sprint 2 UI), US-0002, US-0003
 
 ## In Progress
+- [ ] US-0301 workspace detail page, US-0303 history UI, US-0305 overview page, US-0306 notes UI, US-0306b copy button
 - [ ] US-0005 Testing infrastructure (browser mode and Playwright still to do; CI not yet run on GitHub)
 
 ## Pending
-- [ ] Sprint 3: workspaces and projects (US-0301 to US-0306b)
+- [ ] Windows checkpoint right after Sprint 3 UI is done (also Spike 0)
 - [ ] US-0004 Reusable UI components (P1)
-- [ ] US-0151 Spike 0 (deferred to the Windows checkpoint, DEC-026)
 
 ## Blockers
 - None. Windows checks and Spike 0 are deferred by decision (DEC-024, DEC-026)

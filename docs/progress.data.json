@@ -22,8 +22,8 @@
     },
     {
       "k": "Tests",
-      "v": "167 passing",
-      "d": "61 TypeScript, 106 Rust (clippy clean)"
+      "v": "218 passing",
+      "d": "78 TypeScript, 140 Rust (clippy clean)"
     },
     {
       "k": "Platform",
@@ -38,7 +38,14 @@
     "US-0151": "Needs Windows and a real Chrome. <b>Deferred to the Windows checkpoint</b> (DEC-026).",
     "US-0204": "Works in the running app (register, edit, validation). <b>Windows look</b> at the checkpoint.",
     "US-0205": "Real spawn verified against a fake chrome.exe. <b>Real Chrome</b> (already running, logins) at the checkpoint.",
-    "US-0206": "Seen in the running app. Columns for project, quota, session and last used arrive with those features."
+    "US-0206": "Seen in the running app. Columns for project, quota, session and last used arrive with those features.",
+    "US-0301": "Backend and Profiles-page editing done. <b>Workspace detail page</b> still to build.",
+    "US-0302": "Verified in the running app (including the running-session rule). <b>Windows look</b> at the checkpoint.",
+    "US-0303": "Grouping, filters and history data done. <b>History view</b> arrives with the project detail page.",
+    "US-0304": "Persisted, blocked during sessions with a readable message. <b>Windows look</b> at the checkpoint.",
+    "US-0305": "Overview data and tests done. <b>Overview page</b> next.",
+    "US-0306": "Notes backend done. <b>Notes UI with safe Markdown</b> next.",
+    "US-0306b": "Handoff text generated and tested. <b>Copy button</b> next."
   },
   "history": [
     {
@@ -57,6 +64,20 @@
   "decisionsYou": [],
   "decisionsMe": [
     {
+      "id": "DEC-030",
+      "t": "Copying the handoff text",
+      "d": "Browser Clipboard API with a visible fallback; a Tauri plugin only if WebView2 refuses.",
+      "rec": "Keep the Clipboard API first.",
+      "blocks": "US-0306b"
+    },
+    {
+      "id": "DEC-031",
+      "t": "Markdown rendering",
+      "d": "react-markdown renders to React elements (no raw HTML) instead of a string-to-HTML library plus sanitizer.",
+      "rec": "Use react-markdown.",
+      "blocks": "US-0306"
+    },
+    {
       "id": "EXT-BUNDLE",
       "t": "Bundler for the extension",
       "d": "tsc output keeps bare imports that Chrome cannot load.",
@@ -66,6 +87,16 @@
   ],
   "lockedTitle": "Locked in docs/DECISIONS.md",
   "locked": [
+    {
+      "id": "DEC-028",
+      "t": "First project becomes active automatically",
+      "d": "Restoring an archived project does not reactivate it."
+    },
+    {
+      "id": "DEC-029",
+      "t": "Workspaces are archived, never deleted",
+      "d": "Refused during a running session; history is kept."
+    },
     {
       "id": "DEC-027",
       "t": "No Chrome registry lookup",
@@ -105,24 +136,19 @@
       "id": "DEC-002",
       "t": "Desktop process is the only database writer",
       "d": "Native host and extension never open SQLite."
-    },
-    {
-      "id": "DEC-003",
-      "t": "UTC instants, date-only fields, no stored local times",
-      "d": "Durations are always derived."
-    },
-    {
-      "id": "DEC-007",
-      "t": "Project switch and archive blocked during a session",
-      "d": "Enforced by database triggers."
     }
   ],
   "blockers": [],
   "next": [
     {
       "who": "me",
-      "t": "Sprint 3: workspace management, project CRUD, active project, project overview, notes",
-      "d": "Reuses the repository, service and command pattern."
+      "t": "Project detail page: overview, notes with safe Markdown, history, handoff copy button",
+      "d": "Finishes US-0303, US-0305, US-0306 and US-0306b."
+    },
+    {
+      "who": "me",
+      "t": "Workspace detail page (US-0301)",
+      "d": "Enable or disable, archive with safeguards, its projects."
     },
     {
       "who": "me",
@@ -132,7 +158,7 @@
     {
       "who": "you",
       "t": "Nothing needed yet",
-      "d": "The Windows checkpoint is planned after Sprint 3."
+      "d": "The checkpoint is planned right after the Sprint 3 UI."
     }
   ]
 }

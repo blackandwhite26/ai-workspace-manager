@@ -4,6 +4,7 @@
 pub mod chrome;
 pub mod clock;
 pub mod db;
+pub mod domain;
 pub mod error;
 pub mod fixtures;
 pub mod ids;

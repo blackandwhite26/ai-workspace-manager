@@ -44,6 +44,52 @@ pub fn format_utc_ms(ms: i64) -> String {
     )
 }
 
+/// Parses `YYYY-MM-DDTHH:MM:SS[.fff]Z` back to milliseconds since the Unix epoch.
+pub fn parse_utc_ms(text: &str) -> Option<i64> {
+    let b = text.as_bytes();
+    if b.len() < 20
+        || !text.ends_with('Z')
+        || b[4] != b'-'
+        || b[7] != b'-'
+        || b[10] != b'T'
+        || b[13] != b':'
+        || b[16] != b':'
+    {
+        return None;
+    }
+    let num = |r: std::ops::Range<usize>| text.get(r)?.parse::<i64>().ok();
+    let (y, m, d) = (num(0..4)?, num(5..7)?, num(8..10)?);
+    let (hh, mm, ss) = (num(11..13)?, num(14..16)?, num(17..19)?);
+    let milli = match &text[19..text.len() - 1] {
+        "" => 0,
+        frac if frac.starts_with('.') && frac.len() > 1 && frac.len() <= 10 => {
+            let digits = &frac[1..];
+            if !digits.bytes().all(|c| c.is_ascii_digit()) {
+                return None;
+            }
+            // Keep millisecond precision: pad or cut to three digits.
+            format!("{digits:0<3}")[..3].parse::<i64>().ok()?
+        }
+        _ => return None,
+    };
+    if !(1..=12).contains(&m) || !(1..=31).contains(&d) || hh > 23 || mm > 59 || ss > 59 {
+        return None;
+    }
+    let days = days_from_civil(y, m as u32, d as u32);
+    Some(((days * 86_400 + hh * 3600 + mm * 60 + ss) * 1000) + milli)
+}
+
+/// (year, month, day) to days since 1970-01-01.
+fn days_from_civil(y: i64, m: u32, d: u32) -> i64 {
+    let y = if m <= 2 { y - 1 } else { y };
+    let era = y.div_euclid(400);
+    let yoe = y.rem_euclid(400);
+    let mp = if m > 2 { m - 3 } else { m + 9 } as i64;
+    let doy = (153 * mp + 2) / 5 + d as i64 - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    era * 146_097 + doe - 719_468
+}
+
 /// Days since 1970-01-01 to (year, month, day). Howard Hinnant's civil-from-days algorithm.
 fn civil_from_days(z: i64) -> (i64, u32, u32) {
     let z = z + 719_468;
@@ -83,6 +129,45 @@ mod tests {
         let s = SystemClock.now();
         assert_eq!(s.len(), 24);
         assert!(s.ends_with('Z') && s.as_bytes()[10] == b'T');
+    }
+
+    #[test]
+    fn parsing_is_the_inverse_of_formatting() {
+        for ms in [
+            0,
+            1,
+            999,
+            1_700_000_000_123,
+            1_709_164_800_000,
+            1_793_952_000_000,
+            -86_400_000,
+            4_102_444_800_000,
+        ] {
+            assert_eq!(parse_utc_ms(&format_utc_ms(ms)), Some(ms), "{ms}");
+        }
+        assert_eq!(
+            parse_utc_ms("2026-11-06T08:00:00Z"),
+            Some(1_793_952_000_000)
+        );
+        assert_eq!(
+            parse_utc_ms("2026-11-06T08:00:00.5Z"),
+            Some(1_793_952_000_500)
+        );
+    }
+
+    #[test]
+    fn parsing_rejects_garbage() {
+        for bad in [
+            "",
+            "2026-11-06",
+            "2026-11-06 08:00:00Z",
+            "2026-13-06T08:00:00.000Z",
+            "2026-11-06T25:00:00.000Z",
+            "2026-11-06T08:00:00.abcZ",
+            "2026-11-06T08:00:00.000",
+        ] {
+            assert_eq!(parse_utc_ms(bad), None, "{bad:?}");
+        }
     }
 
     #[test]
