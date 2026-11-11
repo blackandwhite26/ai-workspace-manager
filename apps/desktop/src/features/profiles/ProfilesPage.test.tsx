@@ -1,5 +1,6 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 import { ServicesProvider } from '../../services/ServicesProvider';
 import { fakeServices } from '../../services/testing';
@@ -8,9 +9,11 @@ import { ProfilesPage } from './ProfilesPage';
 
 function renderPage(services: Services = fakeServices()) {
   render(
-    <ServicesProvider services={services}>
-      <ProfilesPage />
-    </ServicesProvider>,
+    <MemoryRouter>
+      <ServicesProvider services={services}>
+        <ProfilesPage />
+      </ServicesProvider>
+    </MemoryRouter>,
   );
   return services;
 }

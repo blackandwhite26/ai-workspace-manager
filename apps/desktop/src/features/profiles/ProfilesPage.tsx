@@ -1,5 +1,6 @@
 import { RefreshCw } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
+import { Link } from 'react-router';
 import { ErrorState } from '../../components/feedback/ErrorState';
 import { LoadingState } from '../../components/feedback/LoadingState';
 import { buttonClass, inputClass } from '../../components/ui/classes';
@@ -290,6 +291,15 @@ function ProfileRow(props: {
           >
             Open Chrome
           </button>
+          {p.workspace ? (
+            <Link
+              to={`/workspaces/${p.workspace.id}`}
+              className={buttonClass}
+              aria-label={`View workspace ${p.workspace.name}`}
+            >
+              View workspace
+            </Link>
+          ) : null}
           <button
             type="button"
             className={buttonClass}

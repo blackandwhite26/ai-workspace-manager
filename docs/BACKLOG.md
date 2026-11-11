@@ -250,14 +250,12 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 # SPRINT 3 — Workspaces and projects
 
 ### US-0301 Workspace management
-`P0 · 5 pts · Deps: 0204 · Status: In Progress`
-- [x] Workspace list and edit (name, provider, account label) from the Profiles page; provider assignment editable
-- [x] Enable/disable (`set_workspace_enabled`; sessions honor it in Sprint 5)
-- [x] Deletion safeguards: workspaces are archived, never deleted; refused during a running session; frees the Chrome profile; projects and history stay
-- [x] Workspace detail data (`get_workspace_detail`: project count, active project, running-session flag)
-- [ ] Workspace detail page (UI) and enable/archive controls
+`P0 · 5 pts · Deps: 0204 · Status: In Review`
+- [x] Workspace list and edit (name, provider, account label); provider assignment editable
+- [x] Enable/disable; deletion safeguards (archive only, refused during a running session, frees the Chrome profile, history kept)
+- [x] Workspace detail page: summary, projects with "Set active", edit dialog, enable/disable, archive with confirmation, "View workspace" link from the Profiles page
 
-**Tests:** `tests/workspace_management.rs`, `tests/workspaces_chrome.rs`.
+**Tests:** 8 page tests, `tests/workspace_management.rs`. **Open before Done:** Windows look.
 
 ### US-0302 Project CRUD
 `P0 · 8 pts · Deps: 0301 · Status: In Review`
@@ -268,10 +266,11 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 **Tests:** 19 core service tests, 13 Projects page tests, shared date contract. **Open before Done:** Windows look.
 
 ### US-0303 Multiple projects per workspace
-`P0 · 5 pts · Deps: 0302 · Status: In Progress`
+`P0 · 5 pts · Deps: 0302 · Status: In Review`
 - [x] Projects grouped by workspace; independent data per workspace; workspace and status filters
-- [x] Project history: every change is recorded in the activity log (`get_project_history`)
-- [ ] Project history shown in the UI (arrives with the project detail page)
+- [x] Project history: every change is recorded in the activity log and shown in the History tab in plain language
+
+**Tests:** history tests (core), History tab test. **Open before Done:** Windows look.
 
 ### US-0304 Active project selection
 `P0 · 5 pts · Deps: 0303, 0106 · Status: In Review`
@@ -282,23 +281,25 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 **Tests:** core service tests plus UI tests. **Open before Done:** Windows look.
 
 ### US-0305 Project overview
-`P0 · 5 pts · Deps: 0304 · Status: In Progress`
-- [x] Data: status, phase, active flag, active sprint with completion % (0 for an empty sprint), task statistics, next action and last session (duration derived from stored instants), repository path (`get_project_overview`)
-- [ ] Overview page (UI)
+`P0 · 5 pts · Deps: 0304 · Status: In Review`
+- [x] Overview page: status, phase, priority, description, dates; active sprint with a progress bar (empty sprint shows 0%, never a division error); task statistics; next action; last session (duration derived from stored instants); repository (empty state until Git integration)
+- [x] Honest empty states for each card
 
-**Tests:** overview tests including the empty project and a running session.
+**Tests:** overview tests (core) and page tests; verified in the running app with seeded data (40% sprint, 2h session, next action). **Open before Done:** Windows look.
 
 ### US-0306 Project notes
-`P1 · 3 pts · Deps: 0302 · Status: In Progress`
-- [x] Create, edit, delete notes by kind (note, decision, blocker, handoff, quick); newest edited first; Markdown stored exactly as written
-- [ ] Notes UI with Markdown rendered through a sanitizing renderer, and last-updated shown
+`P1 · 3 pts · Deps: 0302 · Status: In Review`
+- [x] Create, edit, delete (with confirmation) notes by kind; newest edited first; last-updated shown
+- [x] Markdown rendered by `react-markdown`: raw HTML is shown as text, links never navigate (the address is shown instead), images are not loaded (DEC-031)
+
+**Tests:** 4 renderer security tests and notes flow tests. Verified in the running app with a hostile note. **Open before Done:** Windows look.
 
 ### US-0306b Copy handoff context — NEW
-`P1 · 2 pts · Deps: 0305, 0306 · Status: In Progress`
-- [x] Templated text: project, workspace and provider, status, phase, sprint, last session, next action, open tasks (max 15), blockers, decisions, latest handoff note; capped lengths; plain notes excluded; no AI, no network
-- [ ] "Copy handoff context" button
+`P1 · 2 pts · Deps: 0305, 0306 · Status: In Review`
+- [x] Templated text built in Rust (project, workspace and provider, status, phase, sprint, last session, next action, open tasks, blockers, decisions, latest handoff note); capped lengths; plain notes excluded; no AI, no network
+- [x] "Copy handoff context" button: Clipboard API, with a select-and-copy text box if the system refuses (verified in the running app on Linux: the clipboard held the correct text)
 
-**Tests:** exact-text test (reviewed by hand), capping and empty-project tests.
+**Tests:** exact-text test, capping test, copy and fallback tests. **Open before Done:** the clipboard on Windows (WebView2).
 
 # SPRINT 4A — Planning core
 

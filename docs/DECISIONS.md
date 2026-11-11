@@ -32,8 +32,8 @@ Lightweight ADR log. Add a row (and a short section if needed) whenever a requir
 | DEC-027 | No registry lookup for Chrome: the PRD lists three default locations and a custom path covers anything else. Registry (`App Paths`) can be added later if real installs need it | Accepted | US-0201 |
 | DEC-028 | A workspace's first project becomes its active project automatically; restoring an archived project does not reactivate it | Accepted | US-0302 |
 | DEC-029 | Workspaces are archived, never deleted (safeguard); archive is refused during a running session; projects of an archived workspace are hidden from lists but kept | Accepted | US-0301 |
-| DEC-030 | Handoff context is generated in Rust (testable, one template). Copying uses the browser Clipboard API with a visible text fallback; a Tauri clipboard plugin is added only if WebView2 refuses it at the Windows checkpoint | Proposed | US-0306b |
-| DEC-031 | Markdown notes are rendered with `react-markdown` (no raw HTML, unsafe URLs dropped) instead of a string-to-HTML library plus sanitizer | Proposed | US-0306 |
+| DEC-030 | Handoff context is generated in Rust (testable, one template). Copying uses the browser Clipboard API with a visible text fallback. The Clipboard API worked in the Tauri window on Linux; a Tauri clipboard plugin is added only if WebView2 refuses at the Windows checkpoint | Accepted | US-0306b |
+| DEC-031 | Markdown notes are rendered with `react-markdown` (no raw HTML, links shown as text and never navigating, images not loaded) instead of a string-to-HTML library plus sanitizer | Accepted | US-0306 |
 | DEC-020 | Sprint plan: 14 sprints with split 4A/4B and 7A/7B/7C; backup moved earlier | Accepted, reviewable | SPRINTS.md |
 
 ## Template

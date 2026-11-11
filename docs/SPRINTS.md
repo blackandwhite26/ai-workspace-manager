@@ -5,29 +5,30 @@ Live progress tracker plus the sprint plan. Update this file at the end of every
 ## Current sprint
 
 ```md
-Sprint: 3 (Workspaces and projects), backend complete, UI half done
-Status: In Progress
+Sprint: 3 (Workspaces and projects) feature complete; waiting for the Windows checkpoint
+Status: In Review
 Start: 2026-11-06
 
 ## Completed
-- [x] Sprints 1 and 2 logic (see earlier); Sprint 3 backend: projects, active project, workspace management, overview, notes, handoff, activity history
-- [x] Projects page (create, edit, archive, restore, delete with confirmation, set active, filters) verified in the running app
-- [x] 218 tests passing (78 TypeScript, 140 Rust), clippy clean
+- [x] Sprint 1 (Database and core domain): US-0101 to US-0107 Done
+- [x] Sprint 2 logic: US-0201, US-0202, US-0203 Done
+- [x] Sprint 3 backend and UI: projects, active project, workspace management, overview, notes, handoff, history; Projects, Project detail and Workspace detail pages verified in the running app
+- [x] 244 tests passing (104 TypeScript, 140 Rust), clippy clean
 
-## In Review (Windows checkpoint)
-- [ ] US-0302 Project CRUD, US-0304 Active project selection
-- [ ] US-0204, US-0205, US-0206 (Sprint 2 UI), US-0002, US-0003
+## In Review (closed by the Windows checkpoint, see docs/WINDOWS-CHECKPOINT.md)
+- [ ] Sprint 0: US-0002 Configure Tauri, US-0003 Application shell
+- [ ] Sprint 2 UI: US-0204, US-0205, US-0206
+- [ ] Sprint 3: US-0301, US-0302, US-0303, US-0304, US-0305, US-0306, US-0306b
 
 ## In Progress
-- [ ] US-0301 workspace detail page, US-0303 history UI, US-0305 overview page, US-0306 notes UI, US-0306b copy button
 - [ ] US-0005 Testing infrastructure (browser mode and Playwright still to do; CI not yet run on GitHub)
 
 ## Pending
-- [ ] Windows checkpoint right after Sprint 3 UI is done (also Spike 0)
+- [ ] Windows checkpoint, then Spike 0 (US-0151), then Sprint 4A
 - [ ] US-0004 Reusable UI components (P1)
 
 ## Blockers
-- None. Windows checks and Spike 0 are deferred by decision (DEC-024, DEC-026)
+- Waiting on you for the Windows checkpoint. Everything else is verified as far as Linux allows
 ```
 
 ## Planning assumptions

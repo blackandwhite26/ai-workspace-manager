@@ -2,7 +2,9 @@ import { Navigate, type RouteObject } from 'react-router';
 import { NotFound, RouteError } from '../components/feedback/RouteError';
 import { AppShell } from '../components/layout/AppShell';
 import { ProfilesPage } from '../features/profiles/ProfilesPage';
+import { ProjectDetailPage } from '../features/projects/ProjectDetailPage';
 import { ProjectsPage } from '../features/projects/ProjectsPage';
+import { WorkspaceDetailPage } from '../features/workspaces/WorkspaceDetailPage';
 import { PlaceholderPage } from '../features/placeholder/PlaceholderPage';
 import { ALL_NAV_ITEMS } from './nav';
 
@@ -33,6 +35,16 @@ export function createAppRoutes(): RouteObject[] {
               element: pageFor(item),
               handle: { title: item.label },
             })),
+            {
+              path: 'projects/:projectId',
+              element: <ProjectDetailPage />,
+              handle: { title: 'Project' },
+            },
+            {
+              path: 'workspaces/:workspaceId',
+              element: <WorkspaceDetailPage />,
+              handle: { title: 'Workspace' },
+            },
             { path: '*', element: <NotFound />, handle: { title: 'Not found' } },
           ],
         },

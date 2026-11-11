@@ -16,6 +16,7 @@ Read in this order before starting Sprint 0.
 | `ROADMAP.md` | Milestones, gates, risk register, post-MVP |
 | `TRACEABILITY.md` | Feature → requirement → story → verification |
 | `DECISIONS.md` | Decision log (open items marked) |
+| `WINDOWS-CHECKPOINT.md` | The one Windows run that closes the In Review stories |
 
 ## Open decisions to settle first
 

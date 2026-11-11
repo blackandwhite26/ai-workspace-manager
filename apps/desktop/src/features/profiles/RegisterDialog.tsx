@@ -11,7 +11,7 @@ import {
 } from '../../services/types';
 
 interface RegisterDialogProps {
-  profile: ChromeProfileEntry;
+  profile: Pick<ChromeProfileEntry, 'directory' | 'displayName'>;
   providers: Provider[];
   /** Present when editing an existing workspace. */
   workspace: Workspace | undefined;
