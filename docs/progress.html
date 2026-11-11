@@ -204,8 +204,8 @@ const DATA = {
     "startDate": "2026-11-06",
     "targetDate": "2027-05-14"
   },
-  "updated": "2026-11-10",
-  "head": "4744482",
+  "updated": "2026-11-11",
+  "head": "3fbcded",
   "labels": {
     "you": "you",
     "me": "Claude"
@@ -231,6 +231,10 @@ const DATA = {
     {
       "d": "2026-11-08",
       "p": 13
+    },
+    {
+      "d": "2026-11-10",
+      "p": 13
     }
   ],
   "extraStats": [
@@ -242,13 +246,13 @@ const DATA = {
     },
     {
       "k": "Tests",
-      "v": "218 passing",
-      "d": "78 TypeScript, 140 Rust (clippy clean)"
+      "v": "244 passing",
+      "d": "104 TypeScript, 140 Rust (clippy clean)"
     },
     {
       "k": "Platform",
       "v": "Linux only",
-      "d": "Windows checkpoint after Sprint 3"
+      "d": "Windows checkpoint is the next gate"
     }
   ],
   "sources": [
@@ -258,7 +262,7 @@ const DATA = {
   "metrics": [
     {
       "k": "commits",
-      "v": 15
+      "v": 17
     },
     {
       "k": "stories done",
@@ -441,9 +445,9 @@ const DATA = {
         {
           "id": "US-0301",
           "t": "Workspace management",
-          "s": "progress",
+          "s": "review",
           "pts": 5,
-          "note": "Backend and Profiles-page editing done. <b>Workspace detail page</b> still to build."
+          "note": "Built and tested; verified in the running app on Linux. <b>Windows look</b> at the checkpoint."
         },
         {
           "id": "US-0302",
@@ -455,9 +459,9 @@ const DATA = {
         {
           "id": "US-0303",
           "t": "Multiple projects per workspace",
-          "s": "progress",
+          "s": "review",
           "pts": 5,
-          "note": "Grouping, filters and history data done. <b>History view</b> arrives with the project detail page."
+          "note": "Built and tested; verified in the running app on Linux. <b>Windows look</b> at the checkpoint."
         },
         {
           "id": "US-0304",
@@ -469,23 +473,23 @@ const DATA = {
         {
           "id": "US-0305",
           "t": "Project overview",
-          "s": "progress",
+          "s": "review",
           "pts": 5,
-          "note": "Overview data and tests done. <b>Overview page</b> next."
+          "note": "Built and tested; verified in the running app on Linux. <b>Windows look</b> at the checkpoint."
         },
         {
           "id": "US-0306",
           "t": "Project notes",
-          "s": "progress",
+          "s": "review",
           "pts": 3,
-          "note": "Notes backend done. <b>Notes UI with safe Markdown</b> next."
+          "note": "Built and tested; verified in the running app on Linux. <b>Windows look</b> at the checkpoint."
         },
         {
           "id": "US-0306b",
           "t": "Copy handoff context",
-          "s": "progress",
+          "s": "review",
           "pts": 2,
-          "note": "Handoff text generated and tested. <b>Copy button</b> next."
+          "note": "Clipboard worked in the Tauri window on Linux. <b>WebView2 clipboard</b> at the checkpoint."
         }
       ],
       "start": "2026-12-28",
@@ -918,20 +922,6 @@ const DATA = {
   "decisionsYou": [],
   "decisionsMe": [
     {
-      "id": "DEC-030",
-      "t": "Copying the handoff text",
-      "d": "Browser Clipboard API with a visible fallback; a Tauri plugin only if WebView2 refuses.",
-      "rec": "Keep the Clipboard API first.",
-      "blocks": "US-0306b"
-    },
-    {
-      "id": "DEC-031",
-      "t": "Markdown rendering",
-      "d": "react-markdown renders to React elements (no raw HTML) instead of a string-to-HTML library plus sanitizer.",
-      "rec": "Use react-markdown.",
-      "blocks": "US-0306"
-    },
-    {
       "id": "EXT-BUNDLE",
       "t": "Bundler for the extension",
       "d": "tsc output keeps bare imports that Chrome cannot load.",
@@ -992,27 +982,28 @@ const DATA = {
       "d": "Native host and extension never open SQLite."
     }
   ],
-  "blockers": [],
+  "blockers": [
+    {
+      "id": "WIN-CHECKPOINT",
+      "t": "Windows checkpoint needed",
+      "d": "Sprints 0 to 3 are feature complete. 14 stories wait in review for one Windows run. Steps are in docs/WINDOWS-CHECKPOINT.md."
+    }
+  ],
   "next": [
     {
-      "who": "me",
-      "t": "Project detail page: overview, notes with safe Markdown, history, handoff copy button",
-      "d": "Finishes US-0303, US-0305, US-0306 and US-0306b."
-    },
-    {
-      "who": "me",
-      "t": "Workspace detail page (US-0301)",
-      "d": "Enable or disable, archive with safeguards, its projects."
-    },
-    {
-      "who": "me",
-      "t": "Then ask you for the Windows checkpoint",
-      "d": "One Windows run covers Sprints 0 to 3, plus Spike 0."
-    },
-    {
       "who": "you",
-      "t": "Nothing needed yet",
-      "d": "The checkpoint is planned right after the Sprint 3 UI."
+      "t": "Run the Windows checkpoint (about 45 minutes)",
+      "d": "Follow docs/WINDOWS-CHECKPOINT.md and send me the results. It closes 14 stories."
+    },
+    {
+      "who": "me",
+      "t": "Fix whatever the checkpoint finds, then mark the stories Done",
+      "d": "Needs your results."
+    },
+    {
+      "who": "me",
+      "t": "Meanwhile: US-0004 reusable UI components, then Sprint 4A (sprints, tasks, List view)",
+      "d": "Does not depend on Windows; I can start before you report back."
     }
   ]
 }
