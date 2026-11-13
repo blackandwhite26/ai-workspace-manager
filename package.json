@@ -22,7 +22,8 @@
     "rust:test": "cargo test --workspace",
     "rust:lint": "cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings",
     "app:dev": "pnpm --filter @awm/desktop tauri dev",
-    "app:build": "pnpm --filter @awm/desktop tauri build"
+    "app:build": "pnpm --filter @awm/desktop tauri build",
+    "icons": "node scripts/generate-icons.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

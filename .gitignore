@@ -11,3 +11,7 @@ target/
 coverage/
 
 apps/desktop/src-tauri/gen/
+
+# Generated or kept outside the repository (the GitHub API pushes text only)
+apps/desktop/src-tauri/icons/
+docs/screenshots/

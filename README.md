@@ -7,7 +7,7 @@ Start with [`docs/README.md`](docs/README.md). Live status: open [`docs/progress
 ## Layout
 
 ```text
-apps/desktop       Vite + React skeleton (Tauri added in US-0002)
+apps/desktop       React UI and the Tauri shell (src-tauri)
 apps/extension     Manifest V3 companion, pinned extension key
 apps/native-host   Rust native messaging host (stub)
 crates/awm-core    Rust domain logic and SQLite persistence (migrations, tests)
@@ -27,6 +27,7 @@ scripts/           extension-id.mjs, update-progress.mjs
 
 ```bash
 pnpm install
+pnpm icons          # generates the app icons (needed once, before any Rust build on Windows)
 pnpm check          # format, lint, typecheck, build, extension ID
 pnpm test           # Vitest
 pnpm test:coverage  # Vitest with coverage

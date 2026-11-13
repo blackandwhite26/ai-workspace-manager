@@ -9,10 +9,18 @@ Everything so far was built and verified on Linux (DEC-024). This is the one Win
 - Rust (rustup, MSVC toolchain) and Visual Studio Build Tools with the C++ workload
 - Git
 
+Clone the repository first:
+
+```powershell
+git clone <the repository URL>
+cd ai-workspace-manager
+```
+
 ## 2. Automated checks (copy the output of each)
 
 ```powershell
 pnpm install
+pnpm icons          # generates the app icons from icon-source.svg (they are not committed)
 pnpm check          # format, lint, types, build, tests, extension ID
 pnpm rust:lint      # rustfmt and clippy
 pnpm rust:test      # Rust tests (paths and process launching run on Windows for the first time)

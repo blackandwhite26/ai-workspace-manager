@@ -62,7 +62,7 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 - [x] Capabilities start minimal (`core:default` only); strict CSP in production, relaxed only for the dev server
 - [x] Thin command layer with stable error codes (`app_info`); logic stays in `awm-core`
 
-**Tests:** 2 command tests (`src-tauri`), 1 error-code test, plus a manual launch with screenshots (`docs/screenshots/`).
+**Tests:** 2 command tests (`src-tauri`), 1 error-code test, plus a manual launch with screenshots (kept outside the repository).
 **Open before Done:** Windows build and WebView2 run at the Windows checkpoint (DEC-024); production `tauri build`.
 
 ### US-0003 Build application shell
@@ -75,7 +75,7 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 - [x] Accessibility basics: landmarks, `aria-current`, `aria-expanded`, skip-to-content, visible focus, reduced-motion
 
 **Tests:** 8 component tests (navigation, redirect, active link, not found, collapse, theme, loading, crash containment) under jsdom.
-**Seen in a real window** (Tauri on Linux, WebKitGTK): dark, light and collapsed states render correctly (`docs/screenshots/`). **Open before Done:** look at it on Windows (WebView2) at the Windows checkpoint (DEC-024).
+**Seen in a real window** (Tauri on Linux, WebKitGTK): dark, light and collapsed states render correctly (screenshots kept outside the repository). **Open before Done:** look at it on Windows (WebView2) at the Windows checkpoint (DEC-024).
 
 ### US-0004 Build reusable UI components
 `P1 · 8 pts · Deps: 0003 · Status: Backlog`
@@ -245,7 +245,7 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 - [x] Empty state with a direct action; missing-profile section
 - [ ] FR-004 columns that depend on later features (current project, quota status, reset countdown, session status, last used) arrive with those stories
 
-**Tests:** component tests; seen in the running app (`docs/screenshots/profiles.png`). **Open before Done:** Windows look.
+**Tests:** component tests; seen in the running app. **Open before Done:** Windows look.
 
 # SPRINT 3 — Workspaces and projects
 
