@@ -2,7 +2,7 @@
 
 Local-first Windows desktop app for managing multiple AI workspaces (Chrome profile plus AI account), projects, sprints, tasks, work sessions, read-only Git status and quota tracking.
 
-Start with [`docs/README.md`](docs/README.md). Live status: open [`docs/progress.html`](docs/progress.html) in a browser.
+Repository: https://github.com/blackandwhite26/ai-workspace-manager (private). Start with [`docs/README.md`](docs/README.md). Live status: open [`docs/progress.html`](docs/progress.html) in a browser.
 
 ## Layout
 

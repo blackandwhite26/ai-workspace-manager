@@ -12,7 +12,7 @@ Everything so far was built and verified on Linux (DEC-024). This is the one Win
 Clone the repository first:
 
 ```powershell
-git clone <the repository URL>
+git clone https://github.com/blackandwhite26/ai-workspace-manager.git
 cd ai-workspace-manager
 ```
 
