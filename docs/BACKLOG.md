@@ -54,19 +54,19 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 **Verified on Linux** (JS checks, `cargo check`, `cargo test`). Windows is verified at the Windows checkpoint (DEC-024).
 
 ### US-0002 Configure Tauri
-`P0 · 5 pts · Deps: 0001 · Status: In Review`
+`P0 · 5 pts · Deps: 0001 · Status: Done`
 **Story:** As a developer, I want a running Tauri 2 shell so features have a runtime to land in.
 - [x] Tauri 2 starts, React renders, Rust backend compiles (debug build launched under a virtual display on Linux; the window rendered the shell)
-- [ ] Development and production commands work (`pnpm app:dev` verified on Linux; `pnpm app:build` and the Windows installer not yet run)
-- [x] App metadata (name, identifier `com.aiworkspacemanager.app`) and window sizing (1280x800, minimum 900x600) configured
+- [x] Development and production commands work: `pnpm app:dev` and `pnpm app:build` verified on Windows 11 (NSIS installer, 2.87 MiB, installs without administrator rights and uninstalls cleanly)
+- [x] App metadata (name, identifier `com.aiworkspacemanager.desktop`) and window sizing (1280x800, minimum 900x600) configured
 - [x] Capabilities start minimal (`core:default` only); strict CSP in production, relaxed only for the dev server
 - [x] Thin command layer with stable error codes (`app_info`); logic stays in `awm-core`
 
 **Tests:** 2 command tests (`src-tauri`), 1 error-code test, plus a manual launch with screenshots (kept outside the repository).
-**Open before Done:** Windows build and WebView2 run at the Windows checkpoint (DEC-024); production `tauri build`.
+**Windows 11 checkpoint (2026-11-22):** passed.
 
 ### US-0003 Build application shell
-`P0 · 5 pts · Deps: 0002 · Status: In Review`
+`P0 · 5 pts · Deps: 0002 · Status: Done`
 **Story:** As a user, I want navigation and layout so I can move around the app.
 - [x] Sidebar with collapsible state, navigation (three groups, nine pages), header, content layout
 - [x] Dark theme (default); initial light theme via a header toggle (persistence lands in US-0808)
@@ -75,7 +75,8 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 - [x] Accessibility basics: landmarks, `aria-current`, `aria-expanded`, skip-to-content, visible focus, reduced-motion
 
 **Tests:** 8 component tests (navigation, redirect, active link, not found, collapse, theme, loading, crash containment) under jsdom.
-**Seen in a real window** (Tauri on Linux, WebKitGTK): dark, light and collapsed states render correctly (screenshots kept outside the repository). **Open before Done:** look at it on Windows (WebView2) at the Windows checkpoint (DEC-024).
+**Seen in a real window** (Tauri on Linux, WebKitGTK): dark, light and collapsed states render correctly (screenshots kept outside the repository).
+**Windows 11 checkpoint (2026-11-22):** passed.
 
 ### US-0004 Build reusable UI components
 `P1 · 8 pts · Deps: 0003 · Status: Backlog`
@@ -91,7 +92,7 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 - [x] Vitest configured (`pnpm test`; 6 tests passing)
 - [ ] Browser-mode testing configured (needs a browser download and the first React components, so it lands with US-0003/US-0004)
 - [ ] Playwright configured (same constraint)
-- [x] Rust test commands configured and passing on Linux (`pnpm rust:test`, `pnpm rust:lint`)
+- [x] Rust test commands configured and passing on Linux and on Windows 11 (`pnpm rust:test`, `pnpm rust:lint`)
 - [x] CI workflow written (`.github/workflows/ci.yml`; runs on Windows; **not yet run on GitHub**)
 - [x] Lint and type-check scripts
 - [x] Test coverage reporting (`pnpm test:coverage`)
@@ -115,7 +116,7 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 ### US-0101 SQLite initialization
 `P0 · 5 pts · Deps: 0002 · Status: Done`
 **Story:** As a user, I want my data stored reliably on disk.
-- [x] Database location configured in the per-user app data directory (`Store::open`; verified in the running app: `<app data>/com.aiworkspacemanager.app/awm.db`)
+- [x] Database location configured in the per-user app data directory (`Store::open`; verified in the running app: `<app data>/com.aiworkspacemanager.desktop/awm.db`)
 - [x] Per-connection pragmas (foreign keys, busy timeout 5000 ms, synchronous NORMAL) and WAL
 - [x] Safe connection management (single connection behind a mutex that survives a panic in another holder); clear typed errors with stable codes
 
@@ -173,7 +174,7 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 `P0 · 3 pts · Deps: 0002 · Status: Done`
 - [x] Rotating log files (1 MB each, 5 files); level via `AWM_LOG` (`error`, `warn`, `info` default, `debug`, `trace`)
 - [x] `Redacted<T>` wrapper keeps sensitive values (notes, titles, settings) out of logs; no ANSI codes in files; no telemetry
-- [x] Log location documented: `<app data>/com.aiworkspacemanager.app/logs/awm.log` (Windows: under `%APPDATA%`)
+- [x] Log location documented: `<app data>/com.aiworkspacemanager.desktop/logs/awm.log` (Windows: under `%APPDATA%`)
 
 **Tests:** rotation and retention, rotation resuming from an existing file, redaction never reaches the file. Verified in the running app.
 
@@ -221,85 +222,95 @@ Implementation finished · TypeScript strict passes · Rust compiles and clippy 
 **Tests:** 13 parser tests including malformed and hostile fixtures.
 
 ### US-0204 Profile registration UI
-`P0 · 5 pts · Deps: 0203, 0103 · Status: In Review`
+`P0 · 5 pts · Deps: 0203, 0103 · Status: Done`
 - [x] Discovered profiles listed; Register or Edit per row
 - [x] Assign provider; edit workspace name and optional account label; save the mapping; confirm through a dialog
 - [x] Validation with the shared rules; service errors shown in the dialog with the input kept; Escape closes and focus returns
 - [x] One active workspace per Chrome profile, enforced in the core and the database
 
-**Tests:** 14 Profiles page tests plus workspace service tests. **Open before Done:** look at it on Windows (WebView2).
+**Tests:** 14 Profiles page tests plus workspace service tests.
+**Windows 11 checkpoint (2026-11-22):** passed.
 
 ### US-0205 Launch profile
-`P0 · 5 pts · Deps: 0201, 0203 · Status: In Review`
+`P0 · 5 pts · Deps: 0201, 0203 · Status: Done`
 - [x] Launches with an argument vector (`--profile-directory=<name>`), never a shell. Verified in the running app against a fake `chrome.exe`: `Profile 1` arrives as one argument
 - [x] Existing user data directory preserved: `--user-data-dir` is passed only when the user chose a custom one; a profile that does not exist on disk is never launched (Chrome would create it)
 - [x] Invalid profile names (argument injection attempts) refused; specific errors for each failure
-- [ ] Behaviour with Chrome already running (Chrome opens a window in the running instance; unverified without a real Chrome)
+- [x] Behaviour with Chrome already running: verified on Windows with a real Chrome, signed-in sessions preserved
 
-**Tests:** 8 launch tests plus service tests. **Open before Done:** real Chrome on Windows at the checkpoint (login sessions preserved).
+**Tests:** 8 launch tests plus service tests.
+**Windows 11 checkpoint (2026-11-22):** passed.
 
 ### US-0206 Profiles page
-`P0 · 5 pts · Deps: 0204, 0205 · Status: In Review`
+`P0 · 5 pts · Deps: 0204, 0205 · Status: Done`
 - [x] Table with avatar, workspace, provider, Chrome profile, status; search; provider filter; status indicators (Registered, Not registered, Profile missing); Open Chrome; Refresh
 - [x] Chrome location form (custom executable and user data directory) and clear problem banners
 - [x] Empty state with a direct action; missing-profile section
-- [ ] FR-004 columns that depend on later features (current project, quota status, reset countdown, session status, last used) arrive with those stories
+- FR-004 columns that depend on later features (current project, quota status, reset countdown, session status, last used) are delivered by those stories (US-0711, US-0807, US-0501 to US-0505); `TRACEABILITY.md` tracks them
 
-**Tests:** component tests; seen in the running app. **Open before Done:** Windows look.
+**Tests:** component tests; seen in the running app.
+**Windows 11 checkpoint (2026-11-22):** passed.
 
 # SPRINT 3 — Workspaces and projects
 
 ### US-0301 Workspace management
-`P0 · 5 pts · Deps: 0204 · Status: In Review`
+`P0 · 5 pts · Deps: 0204 · Status: Done`
 - [x] Workspace list and edit (name, provider, account label); provider assignment editable
 - [x] Enable/disable; deletion safeguards (archive only, refused during a running session, frees the Chrome profile, history kept)
 - [x] Workspace detail page: summary, projects with "Set active", edit dialog, enable/disable, archive with confirmation, "View workspace" link from the Profiles page
 
-**Tests:** 8 page tests, `tests/workspace_management.rs`. **Open before Done:** Windows look.
+**Tests:** 8 page tests, `tests/workspace_management.rs`.
+**Windows 11 checkpoint (2026-11-22):** passed.
 
 ### US-0302 Project CRUD
-`P0 · 8 pts · Deps: 0301 · Status: In Review`
+`P0 · 8 pts · Deps: 0301 · Status: Done`
 - [x] Create (first project of a workspace becomes active), edit, archive, restore, soft delete with a confirmation dialog, search, status filter, status change from the row
 - [x] Validation with the shared rules (name, description, priority, phase, real calendar dates, target not before start); names unique per workspace ignoring case and deleted projects
 - [x] Typed errors shown as plain sentences; archiving or deleting during a session is refused by a database trigger and surfaced in the UI (verified in the running app)
 
-**Tests:** 19 core service tests, 13 Projects page tests, shared date contract. **Open before Done:** Windows look.
+**Tests:** 19 core service tests, 13 Projects page tests, shared date contract.
+**Windows 11 checkpoint (2026-11-22):** passed.
 
 ### US-0303 Multiple projects per workspace
-`P0 · 5 pts · Deps: 0302 · Status: In Review`
+`P0 · 5 pts · Deps: 0302 · Status: Done`
 - [x] Projects grouped by workspace; independent data per workspace; workspace and status filters
 - [x] Project history: every change is recorded in the activity log and shown in the History tab in plain language
 
-**Tests:** history tests (core), History tab test. **Open before Done:** Windows look.
+**Tests:** history tests (core), History tab test.
+**Windows 11 checkpoint (2026-11-22):** passed.
 
 ### US-0304 Active project selection
-`P0 · 5 pts · Deps: 0303, 0106 · Status: In Review`
+`P0 · 5 pts · Deps: 0303, 0106 · Status: Done`
 - [x] Select the active project ("Set active"); one per workspace enforced by the database; persisted and restored on restart (tested by reopening the store)
 - [x] Archived projects cannot be activated; projects of other workspaces rejected; clearing supported
 - [x] Safe switch: refused while a session runs, with a readable message (verified in the running app against the seeded running session)
 
-**Tests:** core service tests plus UI tests. **Open before Done:** Windows look.
+**Tests:** core service tests plus UI tests.
+**Windows 11 checkpoint (2026-11-22):** passed.
 
 ### US-0305 Project overview
-`P0 · 5 pts · Deps: 0304 · Status: In Review`
+`P0 · 5 pts · Deps: 0304 · Status: Done`
 - [x] Overview page: status, phase, priority, description, dates; active sprint with a progress bar (empty sprint shows 0%, never a division error); task statistics; next action; last session (duration derived from stored instants); repository (empty state until Git integration)
 - [x] Honest empty states for each card
 
-**Tests:** overview tests (core) and page tests; verified in the running app with seeded data (40% sprint, 2h session, next action). **Open before Done:** Windows look.
+**Tests:** overview tests (core) and page tests; verified in the running app with seeded data (40% sprint, 2h session, next action).
+**Windows 11 checkpoint (2026-11-22):** passed.
 
 ### US-0306 Project notes
-`P1 · 3 pts · Deps: 0302 · Status: In Review`
+`P1 · 3 pts · Deps: 0302 · Status: Done`
 - [x] Create, edit, delete (with confirmation) notes by kind; newest edited first; last-updated shown
 - [x] Markdown rendered by `react-markdown`: raw HTML is shown as text, links never navigate (the address is shown instead), images are not loaded (DEC-031)
 
-**Tests:** 4 renderer security tests and notes flow tests. Verified in the running app with a hostile note. **Open before Done:** Windows look.
+**Tests:** 4 renderer security tests and notes flow tests. Verified in the running app with a hostile note.
+**Windows 11 checkpoint (2026-11-22):** passed.
 
 ### US-0306b Copy handoff context — NEW
-`P1 · 2 pts · Deps: 0305, 0306 · Status: In Review`
+`P1 · 2 pts · Deps: 0305, 0306 · Status: Done`
 - [x] Templated text built in Rust (project, workspace and provider, status, phase, sprint, last session, next action, open tasks, blockers, decisions, latest handoff note); capped lengths; plain notes excluded; no AI, no network
 - [x] "Copy handoff context" button: Clipboard API, with a select-and-copy text box if the system refuses (verified in the running app on Linux: the clipboard held the correct text)
 
-**Tests:** exact-text test, capping test, copy and fallback tests. **Open before Done:** the clipboard on Windows (WebView2).
+**Tests:** exact-text test, capping test, copy and fallback tests.
+**Windows 11 checkpoint (2026-11-22):** passed.
 
 # SPRINT 4A — Planning core
 
@@ -620,6 +631,7 @@ Each provider ships only if Spike 0 and fixtures show acceptable false-positive 
 ### US-0906 Performance testing
 `P0 · 5 pts · Deps: 0807 · Status: Backlog`
 - [ ] Startup, idle memory (process tree sum), idle CPU, dashboard responsiveness, 10,000-task list, background monitoring
+- [ ] Bundle size: the UI builds to one 596 KB chunk (180 KB gzip); code-split if startup time suffers
 
 ### US-0907 Security review
 `P0 · 5 pts · Deps: all features · Status: Backlog`

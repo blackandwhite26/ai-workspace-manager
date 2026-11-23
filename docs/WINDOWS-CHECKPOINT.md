@@ -35,7 +35,7 @@ $env:AWM_SEED_DEV = "1"
 pnpm app:dev
 ```
 
-Sample data is only inserted into an empty database. To start over, close the app and delete `%APPDATA%\com.aiworkspacemanager.app`. Logs are in `%APPDATA%\com.aiworkspacemanager.app\logs\awm.log`.
+Sample data is only inserted into an empty database. To start over, close the app and delete `%APPDATA%\com.aiworkspacemanager.desktop`. Logs are in `%APPDATA%\com.aiworkspacemanager.desktop\logs\awm.log`.
 
 ## 4. Manual checklist
 
@@ -77,3 +77,23 @@ pnpm app:build
 ## 6. What to send back
 
 Paste the output of section 2, the checklist with pass/fail marks, and anything that looked wrong. I will fix what failed, mark the stories Done, and then we plan Spike 0 and Sprint 4.
+
+## Results (2026-11-22, Windows 11)
+
+Everything passed. 12 stories moved from In Review to Done.
+
+| Check | Result |
+|---|---|
+| `pnpm install --frozen-lockfile` | Passed (296 packages, 3 min 17 s on a cold cache) |
+| `pnpm icons` | Passed |
+| `pnpm check` | Passed: format, lint, types, build, 104 tests, extension ID |
+| `pnpm rust:lint` | Passed: rustfmt and clippy with warnings denied (4 min 22 s cold) |
+| `pnpm rust:test` | Passed: 140 tests, the same count as on Linux |
+| Manual checklist (shell, Profiles, Projects, project detail, workspace detail) | All items passed, including real Chrome profiles, staying signed in, and the clipboard |
+| `pnpm app:build` | NSIS installer built (2.87 MiB); installs without administrator rights, launches, uses the same data folder, uninstalls cleanly; no antivirus or SmartScreen warning |
+
+Observations from the logs, none blocking:
+
+- Tauri warned that the identifier ended in `.app`; fixed (DEC-032).
+- The UI builds to a single 596 KB chunk (180 KB gzip); noted in US-0906.
+- Vitest reported that creating the jsdom environment 10 times takes about 41% of test time; the suite runs in 27 s, so no action.

@@ -200,12 +200,12 @@ footer code{font-family:ui-monospace,Consolas,monospace;color:var(--mu)}
 const DATA = {
   "project": {
     "name": "AI Workspace Manager",
-    "phase": "Sprint 0, Foundation",
+    "phase": "Sprint 4A, Planning core (next)",
     "startDate": "2026-11-06",
     "targetDate": "2027-05-14"
   },
-  "updated": "2026-11-11",
-  "head": "3fbcded",
+  "updated": "2026-11-22",
+  "head": "a97924b",
   "labels": {
     "you": "you",
     "me": "Claude"
@@ -235,6 +235,10 @@ const DATA = {
     {
       "d": "2026-11-10",
       "p": 13
+    },
+    {
+      "d": "2026-11-11",
+      "p": 13
     }
   ],
   "extraStats": [
@@ -247,12 +251,12 @@ const DATA = {
     {
       "k": "Tests",
       "v": "244 passing",
-      "d": "104 TypeScript, 140 Rust (clippy clean)"
+      "d": "104 TypeScript, 140 Rust; same on Linux and Windows 11"
     },
     {
       "k": "Platform",
-      "v": "Linux only",
-      "d": "Windows checkpoint is the next gate"
+      "v": "Windows 11 verified",
+      "d": "Checkpoint passed 2026-11-22; installer builds"
     }
   ],
   "sources": [
@@ -262,15 +266,15 @@ const DATA = {
   "metrics": [
     {
       "k": "commits",
-      "v": 17
+      "v": 20
     },
     {
       "k": "stories done",
-      "v": "12/84"
+      "v": "24/84"
     },
     {
       "k": "points",
-      "v": "57/427"
+      "v": "115/427"
     }
   ],
   "sprints": [
@@ -288,16 +292,14 @@ const DATA = {
         {
           "id": "US-0002",
           "t": "Configure Tauri",
-          "s": "review",
-          "pts": 5,
-          "note": "Runs on Linux (screenshot in docs/screenshots). <b>Production build and Windows</b> at the checkpoint."
+          "s": "done",
+          "pts": 5
         },
         {
           "id": "US-0003",
           "t": "Build application shell",
-          "s": "review",
-          "pts": 5,
-          "note": "Seen in a real window on Linux (dark, light, collapsed). <b>Windows look</b> at the checkpoint."
+          "s": "done",
+          "pts": 5
         },
         {
           "id": "US-0004",
@@ -310,7 +312,7 @@ const DATA = {
           "t": "Testing infrastructure",
           "s": "progress",
           "pts": 5,
-          "note": "Vitest, coverage, Rust tests and CI written. Browser mode and Playwright come with more UI; CI not yet run on GitHub."
+          "note": "Vitest, coverage and Rust tests run on Linux and Windows. <b>Browser mode, Playwright and the first CI run</b> still to do."
         },
         {
           "id": "US-0010",
@@ -383,7 +385,7 @@ const DATA = {
           "t": "Native Messaging and extension spike",
           "s": "open",
           "pts": 8,
-          "note": "Needs Windows and a real Chrome. <b>Deferred to the Windows checkpoint</b> (DEC-026)."
+          "note": "Unblocked: needs a guided session with you (real Chrome, extension, installer). Gates Sprints 7B and 7C only."
         }
       ],
       "start": "2026-12-07",
@@ -415,23 +417,20 @@ const DATA = {
         {
           "id": "US-0204",
           "t": "Profile registration UI",
-          "s": "review",
-          "pts": 5,
-          "note": "Works in the running app (register, edit, validation). <b>Windows look</b> at the checkpoint."
+          "s": "done",
+          "pts": 5
         },
         {
           "id": "US-0205",
           "t": "Launch profile",
-          "s": "review",
-          "pts": 5,
-          "note": "Real spawn verified against a fake chrome.exe. <b>Real Chrome</b> (already running, logins) at the checkpoint."
+          "s": "done",
+          "pts": 5
         },
         {
           "id": "US-0206",
           "t": "Profiles page",
-          "s": "review",
-          "pts": 5,
-          "note": "Seen in the running app. Columns for project, quota, session and last used arrive with those features."
+          "s": "done",
+          "pts": 5
         }
       ],
       "start": "2026-12-14",
@@ -445,51 +444,44 @@ const DATA = {
         {
           "id": "US-0301",
           "t": "Workspace management",
-          "s": "review",
-          "pts": 5,
-          "note": "Built and tested; verified in the running app on Linux. <b>Windows look</b> at the checkpoint."
+          "s": "done",
+          "pts": 5
         },
         {
           "id": "US-0302",
           "t": "Project CRUD",
-          "s": "review",
-          "pts": 8,
-          "note": "Verified in the running app (including the running-session rule). <b>Windows look</b> at the checkpoint."
+          "s": "done",
+          "pts": 8
         },
         {
           "id": "US-0303",
           "t": "Multiple projects per workspace",
-          "s": "review",
-          "pts": 5,
-          "note": "Built and tested; verified in the running app on Linux. <b>Windows look</b> at the checkpoint."
+          "s": "done",
+          "pts": 5
         },
         {
           "id": "US-0304",
           "t": "Active project selection",
-          "s": "review",
-          "pts": 5,
-          "note": "Persisted, blocked during sessions with a readable message. <b>Windows look</b> at the checkpoint."
+          "s": "done",
+          "pts": 5
         },
         {
           "id": "US-0305",
           "t": "Project overview",
-          "s": "review",
-          "pts": 5,
-          "note": "Built and tested; verified in the running app on Linux. <b>Windows look</b> at the checkpoint."
+          "s": "done",
+          "pts": 5
         },
         {
           "id": "US-0306",
           "t": "Project notes",
-          "s": "review",
-          "pts": 3,
-          "note": "Built and tested; verified in the running app on Linux. <b>Windows look</b> at the checkpoint."
+          "s": "done",
+          "pts": 3
         },
         {
           "id": "US-0306b",
           "t": "Copy handoff context",
-          "s": "review",
-          "pts": 2,
-          "note": "Clipboard worked in the Tauri window on Linux. <b>WebView2 clipboard</b> at the checkpoint."
+          "s": "done",
+          "pts": 2
         }
       ],
       "start": "2026-12-28",
@@ -932,6 +924,16 @@ const DATA = {
   "lockedTitle": "Locked in docs/DECISIONS.md",
   "locked": [
     {
+      "id": "DEC-032",
+      "t": "App identifier is com.aiworkspacemanager.desktop",
+      "d": "Data folder moved; the old one only held test data."
+    },
+    {
+      "id": "DEC-024",
+      "t": "Windows checks were batched",
+      "d": "Done 2026-11-22: all passed, 12 stories closed."
+    },
+    {
       "id": "DEC-028",
       "t": "First project becomes active automatically",
       "d": "Restoring an archived project does not reactivate it."
@@ -962,11 +964,6 @@ const DATA = {
       "d": "crates/awm-core, tested without webkit or WebView2."
     },
     {
-      "id": "DEC-024",
-      "t": "Windows checks batched after Sprint 3 or 4",
-      "d": "UI and Windows-only stories stay In Review until then."
-    },
-    {
       "id": "DEC-025",
       "t": "Two-week sprints, about 35 points each",
       "d": "Recalibrate after Sprint 1."
@@ -975,35 +972,24 @@ const DATA = {
       "id": "DEC-013",
       "t": "English only for the MVP",
       "d": "No i18n framework; revisit in Phase 2."
-    },
-    {
-      "id": "DEC-002",
-      "t": "Desktop process is the only database writer",
-      "d": "Native host and extension never open SQLite."
     }
   ],
-  "blockers": [
-    {
-      "id": "WIN-CHECKPOINT",
-      "t": "Windows checkpoint needed",
-      "d": "Sprints 0 to 3 are feature complete. 14 stories wait in review for one Windows run. Steps are in docs/WINDOWS-CHECKPOINT.md."
-    }
-  ],
+  "blockers": [],
   "next": [
     {
       "who": "you",
-      "t": "Run the Windows checkpoint (about 45 minutes)",
-      "d": "Follow docs/WINDOWS-CHECKPOINT.md and send me the results. It closes 14 stories."
+      "t": "Apply the update to your clone (one command)",
+      "d": "update-001.patch or the refreshed zip, see my message."
     },
     {
       "who": "me",
-      "t": "Fix whatever the checkpoint finds, then mark the stories Done",
-      "d": "Needs your results."
+      "t": "US-0004 reusable UI components, then Sprint 4A (sprints, tasks, List view)",
+      "d": "Starts on your go-ahead; no Windows work needed from you."
     },
     {
-      "who": "me",
-      "t": "Meanwhile: US-0004 reusable UI components, then Sprint 4A (sprints, tasks, List view)",
-      "d": "Does not depend on Windows; I can start before you report back."
+      "who": "you",
+      "t": "Pick a time for Spike 0 (about 90 minutes)",
+      "d": "Real Chrome and the extension on your PC. It gates only Sprints 7B and 7C, so it can wait."
     }
   ]
 }

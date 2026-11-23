@@ -34,6 +34,7 @@ Lightweight ADR log. Add a row (and a short section if needed) whenever a requir
 | DEC-029 | Workspaces are archived, never deleted (safeguard); archive is refused during a running session; projects of an archived workspace are hidden from lists but kept | Accepted | US-0301 |
 | DEC-030 | Handoff context is generated in Rust (testable, one template). Copying uses the browser Clipboard API with a visible text fallback. The Clipboard API worked in the Tauri window on Linux; a Tauri clipboard plugin is added only if WebView2 refuses at the Windows checkpoint | Accepted | US-0306b |
 | DEC-031 | Markdown notes are rendered with `react-markdown` (no raw HTML, links shown as text and never navigating, images not loaded) instead of a string-to-HTML library plus sanitizer | Accepted | US-0306 |
+| DEC-032 | App identifier changed from `com.aiworkspacemanager.app` to `com.aiworkspacemanager.desktop` (Tauri warns that a trailing `.app` conflicts with the macOS bundle extension). The per-user data folder moves to `%APPDATA%\\com.aiworkspacemanager.desktop`; the old one only held test data | Accepted | Windows checkpoint, 2026-11-22 |
 | DEC-020 | Sprint plan: 14 sprints with split 4A/4B and 7A/7B/7C; backup moved earlier | Accepted, reviewable | SPRINTS.md |
 
 ## Template

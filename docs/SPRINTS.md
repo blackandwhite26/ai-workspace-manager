@@ -5,30 +5,25 @@ Live progress tracker plus the sprint plan. Update this file at the end of every
 ## Current sprint
 
 ```md
-Sprint: 3 (Workspaces and projects) feature complete; waiting for the Windows checkpoint
-Status: In Review
+Sprint: 4A (Planning core) next. Sprints 1, 2 and 3 are closed; Sprint 0 has US-0004 and US-0005 open
+Status: In Progress
 Start: 2026-11-06
 
 ## Completed
-- [x] Sprint 1 (Database and core domain): US-0101 to US-0107 Done
-- [x] Sprint 2 logic: US-0201, US-0202, US-0203 Done
-- [x] Sprint 3 backend and UI: projects, active project, workspace management, overview, notes, handoff, history; Projects, Project detail and Workspace detail pages verified in the running app
-- [x] 244 tests passing (104 TypeScript, 140 Rust), clippy clean
-
-## In Review (closed by the Windows checkpoint, see docs/WINDOWS-CHECKPOINT.md)
-- [ ] Sprint 0: US-0002 Configure Tauri, US-0003 Application shell
-- [ ] Sprint 2 UI: US-0204, US-0205, US-0206
-- [ ] Sprint 3: US-0301, US-0302, US-0303, US-0304, US-0305, US-0306, US-0306b
+- [x] Sprint 1 (Database and core domain), Sprint 2 (Chrome), Sprint 3 (Workspaces and projects): all stories Done
+- [x] Sprint 0: US-0001, US-0002, US-0003, US-0010 Done
+- [x] Windows 11 checkpoint passed (2026-11-22): checks, manual checklist and installer build (see docs/WINDOWS-CHECKPOINT.md)
+- [x] 244 tests passing on Linux and Windows (104 TypeScript, 140 Rust), clippy clean on both
 
 ## In Progress
 - [ ] US-0005 Testing infrastructure (browser mode and Playwright still to do; CI not yet run on GitHub)
 
 ## Pending
-- [ ] Windows checkpoint, then Spike 0 (US-0151), then Sprint 4A
-- [ ] US-0004 Reusable UI components (P1)
+- [ ] US-0004 Reusable UI components (P1), then Sprint 4A (sprints, tasks, List view)
+- [ ] US-0151 Spike 0: now unblocked (Windows and Chrome available); needs a guided session with you; gates Sprints 7B and 7C only
 
 ## Blockers
-- Waiting on you for the Windows checkpoint. Everything else is verified as far as Linux allows
+- None
 ```
 
 ## Planning assumptions
