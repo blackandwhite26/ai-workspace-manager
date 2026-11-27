@@ -1,0 +1,2 @@
+# Keep line endings identical on every machine so patches, Prettier and Rust tooling agree
+* text=auto eol=lf
